@@ -1,0 +1,82 @@
+<!-- Not loaded. Dialog and buttons of the AI settings, taken out of index.html when AI was switched off (js/views/ai-settings.js). -->
+<!-- in #settingsModal -->
+          <button type="button" class="btn btn-ghost" style="width:100%;" onclick="closeModal('settingsModal'); openApiKeyModal();">
+            <svg class="lucide-icon" aria-hidden="true" data-icon="key" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"><path class="m" d="M20 26Q33 27 33 40Q32 53 19 54Q7 53 6 40Q7 27 20 26Z"/><path d="M29 31Q42 19 55 8M44 18Q48 22 52 27M36 25Q39 28 42 32"/></svg>
+            <span>Cấu hình API Key AI</span>
+          </button>
+
+<!-- in #accountModal .account-quick-actions -->
+        <button type="button" class="btn btn-ghost" id="accountApiKeyBtn" onclick="closeModal('accountModal'); openApiKeyModal();">
+          <svg class="lucide-icon" aria-hidden="true" data-icon="key" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"><path class="m" d="M20 26Q33 27 33 40Q32 53 19 54Q7 53 6 40Q7 27 20 26Z"/><path d="M29 31Q42 19 55 8M44 18Q48 22 52 27M36 25Q39 28 42 32"/></svg>
+          <span>Cài đặt AI Provider</span>
+        </button>
+
+  <div id="apiKeyModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Cấu hình AI &amp; Cài đặt</h2>
+        <button type="button" class="icon-btn" onclick="closeModal('apiKeyModal')" aria-label="Đóng">✕</button>
+      </div>
+      <div class="banner-privacy inline-icon-label">
+        <svg class="lucide-icon" aria-hidden="true" data-icon="alert-triangle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"><path class="m" d="M32 7Q35 7 37 11Q48 30 57 50Q59 56 52 57Q32 59 12 57Q5 56 7 50Q16 30 27 11Q29 7 32 7Z"/><path d="M32 23V37"/><path class="d" d="M32 47v.1"/></svg>
+        <span>Gemini free tier có thể dùng nội dung của bạn để cải thiện sản phẩm của Google — tài liệu nhạy cảm nên dùng Ollama/offline.</span>
+      </div>
+      <form onsubmit="handleSaveAiConfig(event)">
+        <div class="form-group">
+          <label for="aiProviderSelect">Nhà cung cấp (Provider)</label>
+          <select id="aiProviderSelect" class="select-input" onchange="handleAiProviderChange()">
+            <option value="gemini">Google Gemini (Free tier)</option>
+            <option value="openai">OpenAI / OpenRouter / DeepSeek</option>
+            <option value="ollama">Ollama (Local không cần mạng)</option>
+            <option value="offline">Offline Fallback (Tự động không cần AI)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="aiModelGroup">
+          <label for="aiModelInput">Tên Model (gõ tự do)</label>
+          <input type="text" id="aiModelInput" placeholder="VD: gemini-3.5-flash-lite hoặc gpt-4o-mini" />
+        </div>
+
+        <div class="form-group" id="aiBaseUrlGroup" style="display: none;">
+          <label for="aiBaseUrlInput">Base URL API (nếu dùng OpenRouter/proxy/Ollama)</label>
+          <input type="text" id="aiBaseUrlInput" placeholder="https://openrouter.ai/api/v1 hoặc http://localhost:11434" />
+        </div>
+
+        <div class="form-group" id="aiKeyGroup">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+            <label for="aiApiKeyInput" style="margin: 0;">API Key</label>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <a id="geminiGetKeyLink" class="api-key-help-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Lấy key miễn phí</a>
+              <span id="aiKeyHintBadge" class="badge" style="display: none;"></span>
+            </div>
+          </div>
+          <div class="input-with-toggle">
+            <input type="password" id="aiApiKeyInput" placeholder="Nhập API Key mới…" autocomplete="off" />
+            <button type="button" class="input-toggle-btn" id="aiKeyToggleBtn" onclick="toggleApiKeyVisibility()" title="Hiện/ẩn mật khẩu" aria-label="Hiện hoặc ẩn API Key">
+              <svg class="lucide-icon" aria-hidden="true" data-icon="eye" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"><path class="m" d="M5 33Q18 14 33 14Q48 14 59 32Q47 50 32 50Q17 50 5 33Z"/><path d="M32 24Q40 25 40 32Q40 40 32 40Q24 40 24 32Q24 25 32 24Z"/></svg>
+            </button>
+          </div>
+          <p class="muted" id="aiKeyNotice" style="font-size: 0.8rem; margin-top: 4px;">
+            Khóa được mã hóa an toàn trên máy chủ. Để trống nếu giữ nguyên khóa cũ.
+          </p>
+        </div>
+
+        <div id="aiTestResult" class="test-key-result hidden"></div>
+
+        <div class="modal-footer space-between">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" id="aiTestBtn" onclick="handleTestAiKey()">
+              <svg class="lucide-icon" aria-hidden="true" data-icon="zap" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"><path class="m" d="M37 5Q24 20 12 36Q20 37 29 36Q28 47 25 59Q39 43 52 26Q43 26 34 27Q36 16 37 5Z"/></svg>
+              <span>Test Key</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="closeModal('apiKeyModal'); openSettingsModal();">Hạn mức học</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-danger-outline" id="aiClearKeyBtn" onclick="handleClearAiKey()" style="display: none;">Xóa Key</button>
+            <button type="button" class="btn btn-ghost" onclick="closeModal('apiKeyModal')">Đóng</button>
+            <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>

@@ -1,0 +1,41 @@
+{
+  "seed": 1,
+  "items": 100,
+  "days": 60,
+  "cases": [
+    {
+      "label": "fast-forget",
+      "params": {
+        "s0": 0.5,
+        "growth": 1.5,
+        "s_reset": 0.25,
+        "lapse_model": "reset"
+      }
+    },
+    {
+      "label": "medium",
+      "params": {
+        "s0": 1.0,
+        "growth": 2.0,
+        "s_reset": 0.5,
+        "lapse_model": "reset"
+      }
+    },
+    {
+      "label": "slow-forget",
+      "params": {
+        "s0": 2.0,
+        "growth": 2.5,
+        "s_reset": 1.0,
+        "lapse_model": "reset"
+      }
+    }
+  ],
+  "schedulers": [
+    "leitner",
+    "fixed-expanding",
+    "sm2",
+    "fixed-3 (extra)"
+  ],
+  "graded": true
+}

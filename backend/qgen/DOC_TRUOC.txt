@@ -1,0 +1,30 @@
+Bộ sinh câu hỏi mức ghi nhớ, offline, theo luật, cho tài liệu tiếng Việt và tiếng Anh (bản tham khảo chạy được).
+
+Chạy thử, đứng ở thư mục chứa bo_sinh_cau_hoi:
+    python3 -m bo_sinh_cau_hoi bai_giang.pptx [ngưỡng]
+Cài như một thư viện: pip install bo_sinh_cau_hoi-0.2.0-py3-none-any.whl (Python 3.11 trở lên). Không gọi mạng, không ghi file.
+Nhận .txt .md .docx .pptx .pdf (PDF phải có chữ, không phải ảnh quét). Ngưỡng mặc định 42; 55 thì ít câu hơn.
+Cần: python-docx, python-pptx, pypdf.
+
+Gọi từ code:
+    from bo_sinh_cau_hoi import KhongDocDuoc, doc_file, sinh_tai_lieu
+    cau, loi_nhan = sinh_tai_lieu(doc_file(duong_dan), tien_do=lambda xong, tong: ...)
+- doc_file: lỗi thì ném KhongDocDuoc, nội dung là câu tiếng Việt hiện thẳng cho người dùng.
+- loi_nhan: luôn hiện cho người dùng, kể cả khi có câu hỏi.
+- Mỗi câu là dict:
+    dang      định nghĩa | thẻ nhớ | tên gọi | liệt kê | mốc năm | điền khuyết; thêm ", tự gõ" nếu không đủ đáp án nhiễu tốt
+    hoi       nội dung câu hỏi, chỗ trống là _____
+    chon      4 lựa chọn (trắc nghiệm), hoặc 1 phần tử là đáp án (tự gõ, thẻ nhớ, liệt kê)
+    dap_an    đáp án đúng
+    nguon     câu gốc trong tài liệu
+    muc       tiêu đề mục chứa câu đó, có thể rỗng
+    diem      điểm chất lượng; ngon_ngu là "vi" hoặc "en"
+
+Các file:
+- sinh_cau_hoi.py: phần lõi, dùng chung cho mọi ngôn ngữ.
+- vi.py, en.py: gói ngôn ngữ (từ thông dụng, mẫu câu, cách đọc tiêu đề). Thêm ngôn ngữ là viết thêm một file như vậy.
+- du_lieu.py: đọc từ điển và bảng từ thông dụng, cắt câu thành âm tiết.
+- ba_phan.py: chọn nguồn của ba phần tách ra được: tham_khao/ (chạy được) hoặc cua_fish/ (Fish tự viết).
+  tach_tu.py: tách từ tiếng Việt bằng Trie; cham_tu_khoa.py: điểm từ khoá; dap_an_nhieu.py: chọn đáp án nhiễu.
+
+- GIAY_PHEP/: nguồn và giấy phép của dữ liệu từ. Phải đi kèm bản cài, ghi trong báo cáo và mục "Giới thiệu" của app.

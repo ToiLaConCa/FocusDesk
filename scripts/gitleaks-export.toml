@@ -1,0 +1,7 @@
+# Used only by scripts/export-for-teacher.sh. Default rules + exactly two known fake test keys (exact match, any file).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "fake Google-style keys used as test fixtures"
+regexes = ['''^AIzaSySecretTestKey1234$''', '''^AIzaDummyKey1234$''']

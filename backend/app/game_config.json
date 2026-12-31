@@ -1,0 +1,60 @@
+{
+  "exp": {
+    "correct": 10,
+    "wrong": 2,
+    "level_step": 100
+  },
+  "rail": {
+    "star_percents": [
+      70,
+      90
+    ]
+  },
+  "boss": {
+    "days_per_boss": 15,
+    "min_answers_per_day": 5,
+    "min_questions": 8,
+    "minor": {
+      "questions": 12,
+      "hp": 80,
+      "hearts": 5,
+      "cards": 1,
+      "win_exp": 60,
+      "wrong_seconds": null
+    },
+    "main": {
+      "questions": 20,
+      "hp": 140,
+      "hearts": 8,
+      "cards": 2,
+      "win_exp": 150,
+      "wrong_seconds": 30
+    },
+    "damage": 10,
+    "crit_every": 3,
+    "crit_damage": 20,
+    "double_factor": 2,
+    "heal": 5,
+    "max_heals": 3,
+    "max_options": 6,
+    "score_max": 4000,
+    "star_scores": [
+      3000,
+      3400,
+      3800
+    ],
+    "star_exp": 20,
+    "star_exp_above": 2,
+    "rematch_max_stars": 3,
+    "rematch_exp_percent": 50,
+    "mix_percent": {
+      "weak": 50,
+      "medium": 30,
+      "strong": 20
+    },
+    "strong_repetitions": 2,
+    "card_every": 25,
+    "cards_per_chapter": 3,
+    "card_stock": 4
+  }
+}

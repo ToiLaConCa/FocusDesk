@@ -1,0 +1,15 @@
+# the versions of backend/requirements.txt, which the tests run with
+fastapi==0.115.6
+uvicorn==0.32.1
+python-multipart==0.0.20
+pydantic==2.10.3
+argon2-cffi==25.1.0
+pywebview==6.2.1
+PySide6-Essentials; sys_platform == "linux"
+PySide6-WebEngine; sys_platform == "linux"
+QtPy; sys_platform == "linux"
+platformdirs
+pypdf==5.1.0
+python-docx
+python-pptx
+pyinstaller==6.22.3

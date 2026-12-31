@@ -1,0 +1,421 @@
+{
+  "description": "Shared answer-time signal test vectors for Python (backend/app/logic/signals.py) and JS",
+  "default_config": {
+    "reading_words_per_sec": 4,
+    "think_seconds": {
+      "1": 3,
+      "2": 8,
+      "3": 20,
+      "4": 35
+    },
+    "rushed_factor": 0.3,
+    "slow_factor": 3,
+    "median_min_samples": 20,
+    "median_max_ms": 300000
+  },
+  "cases": [
+    {
+      "name": "rushed_below_boundary",
+      "input": {
+        "response_ms": 899,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 899,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 6000.0,
+        "used_personal_median": false,
+        "speed_flag": "rushed"
+      }
+    },
+    {
+      "name": "rushed_exact_boundary_is_normal",
+      "input": {
+        "response_ms": 900,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 900,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 6000.0,
+        "used_personal_median": false,
+        "speed_flag": "normal"
+      }
+    },
+    {
+      "name": "slow_exact_boundary_is_normal",
+      "input": {
+        "response_ms": 18000,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 18000,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 6000.0,
+        "used_personal_median": false,
+        "speed_flag": "normal"
+      }
+    },
+    {
+      "name": "slow_above_boundary",
+      "input": {
+        "response_ms": 18001,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 18001,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 6000.0,
+        "used_personal_median": false,
+        "speed_flag": "slow"
+      }
+    },
+    {
+      "name": "hidden_time_subtracted_prevents_slow",
+      "input": {
+        "response_ms": 20000,
+        "hidden_ms": 15000,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 5000,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 6000.0,
+        "used_personal_median": false,
+        "speed_flag": "normal"
+      }
+    },
+    {
+      "name": "hidden_time_exceeding_response_clamped_to_zero",
+      "input": {
+        "response_ms": 1200,
+        "hidden_ms": 3000,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 0,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 6000.0,
+        "used_personal_median": false,
+        "speed_flag": "rushed"
+      }
+    },
+    {
+      "name": "bloom_level_2_think_seconds",
+      "input": {
+        "response_ms": 30000,
+        "hidden_ms": 0,
+        "question": "Explain why caching works",
+        "options": ["A", "B", "C", "D"],
+        "bloom_level": 2,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 30000,
+        "word_count": 8,
+        "t_read_ms": 2000.0,
+        "think_ms": 8000.0,
+        "t_expected_ms": 10000.0,
+        "used_personal_median": false,
+        "speed_flag": "normal"
+      }
+    },
+    {
+      "name": "bloom_level_3_think_seconds",
+      "input": {
+        "response_ms": 66001,
+        "hidden_ms": 0,
+        "question": "Apply rule to case",
+        "options": ["A", "B", "C", "D"],
+        "bloom_level": 3,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 66001,
+        "word_count": 8,
+        "t_read_ms": 2000.0,
+        "think_ms": 20000.0,
+        "t_expected_ms": 22000.0,
+        "used_personal_median": false,
+        "speed_flag": "slow"
+      }
+    },
+    {
+      "name": "bloom_level_4_think_seconds",
+      "input": {
+        "response_ms": 112500,
+        "hidden_ms": 0,
+        "question": "Analyze this algorithm carefully",
+        "options": ["O(1)", "O(n)", "O(n*log(n))", "O(n^2)"],
+        "bloom_level": 4,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 112500,
+        "word_count": 8,
+        "t_read_ms": 2000.0,
+        "think_ms": 35000.0,
+        "t_expected_ms": 37000.0,
+        "used_personal_median": false,
+        "speed_flag": "slow"
+      }
+    },
+    {
+      "name": "median_switch_19_samples_uses_config",
+      "input": {
+        "response_ms": 17500,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": [
+          1000, 1000, 1000, 1000, 1000,
+          1000, 1000, 1000, 1000, 1000,
+          2000, 2000, 2000, 2000, 2000,
+          2000, 2000, 2000, 2000
+        ]
+      },
+      "expected": {
+        "effective_ms": 17500,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 6000.0,
+        "used_personal_median": false,
+        "speed_flag": "normal"
+      }
+    },
+    {
+      "name": "median_switch_20_samples_uses_personal_median",
+      "input": {
+        "response_ms": 17500,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": [
+          2000, 1000, 2000, 1000, 2000,
+          1000, 2000, 1000, 2000, 1000,
+          2000, 1000, 2000, 1000, 2000,
+          1000, 2000, 1000, 2000, 1000
+        ]
+      },
+      "expected": {
+        "effective_ms": 17500,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 1500.0,
+        "t_expected_ms": 4500.0,
+        "used_personal_median": true,
+        "speed_flag": "slow"
+      }
+    },
+    {
+      "name": "median_odd_count_21_samples",
+      "input": {
+        "response_ms": 15000,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": [
+          1200, 1400, 1600, 1800, 2000,
+          2200, 2400, 2600, 2800, 3000,
+          3200, 3400, 3600, 3800, 4000,
+          4200, 4400, 4600, 4800, 5000,
+          5200
+        ]
+      },
+      "expected": {
+        "effective_ms": 15000,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3200.0,
+        "t_expected_ms": 6200.0,
+        "used_personal_median": true,
+        "speed_flag": "normal"
+      }
+    },
+    {
+      "name": "median_drops_sample_above_300000_dropping_below_20",
+      "input": {
+        "response_ms": 17500,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": [
+          1000, 1000, 1000, 1000, 1000,
+          1000, 1000, 1000, 1000, 1000,
+          1000, 1000, 1000, 1000, 1000,
+          1000, 1000, 1000, 1000, 300001
+        ]
+      },
+      "expected": {
+        "effective_ms": 17500,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 6000.0,
+        "used_personal_median": false,
+        "speed_flag": "normal"
+      }
+    },
+    {
+      "name": "median_keeps_sample_equal_to_300000",
+      "input": {
+        "response_ms": 17500,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": [
+          1000, 1000, 1000, 1000, 1000,
+          1000, 1000, 1000, 1000, 1000,
+          1000, 1000, 1000, 1000, 1000,
+          1000, 1000, 1000, 1000, 300000
+        ]
+      },
+      "expected": {
+        "effective_ms": 17500,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 1000.0,
+        "t_expected_ms": 4000.0,
+        "used_personal_median": true,
+        "speed_flag": "slow"
+      }
+    },
+    {
+      "name": "median_filters_history_records_by_result_confidence_level_and_hidden",
+      "input": {
+        "response_ms": 17500,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": [
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1500, "hidden_ms": 500},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 1000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 2000, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 305000, "hidden_ms": 10000},
+          {"result": "correct", "confidence": "guess", "bloom_level": 1, "response_ms": 99999, "hidden_ms": 0},
+          {"result": "wrong", "confidence": "sure", "bloom_level": 1, "response_ms": 99999, "hidden_ms": 0},
+          {"result": "dont_know", "confidence": null, "bloom_level": 1, "response_ms": 99999, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 2, "response_ms": 99999, "hidden_ms": 0},
+          {"result": "correct", "confidence": "sure", "bloom_level": 1, "response_ms": 305000, "hidden_ms": 0}
+        ]
+      },
+      "expected": {
+        "effective_ms": 17500,
+        "word_count": 12,
+        "t_read_ms": 3000.0,
+        "think_ms": 1500.0,
+        "t_expected_ms": 4500.0,
+        "used_personal_median": true,
+        "speed_flag": "slow"
+      }
+    },
+    {
+      "name": "zero_words_zero_effective_is_normal",
+      "input": {
+        "response_ms": 0,
+        "hidden_ms": 0,
+        "question": "",
+        "options": [],
+        "bloom_level": 1,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 0,
+        "word_count": 0,
+        "t_read_ms": 0.0,
+        "think_ms": 3000.0,
+        "t_expected_ms": 3000.0,
+        "used_personal_median": false,
+        "speed_flag": "normal"
+      }
+    },
+    {
+      "name": "custom_config_changes_thresholds",
+      "config": {
+        "reading_words_per_sec": 2,
+        "think_seconds": {
+          "1": 5,
+          "2": 8,
+          "3": 20,
+          "4": 35
+        },
+        "rushed_factor": 0.5,
+        "slow_factor": 2
+      },
+      "input": {
+        "response_ms": 2999,
+        "hidden_ms": 0,
+        "question": "One two three four five six seven eight",
+        "options": ["Alpha", "Beta", "Gamma", "Delta"],
+        "bloom_level": 1,
+        "samples": []
+      },
+      "expected": {
+        "effective_ms": 2999,
+        "word_count": 12,
+        "t_read_ms": 6000.0,
+        "think_ms": 5000.0,
+        "t_expected_ms": 11000.0,
+        "used_personal_median": false,
+        "speed_flag": "rushed"
+      }
+    }
+  ]
+}

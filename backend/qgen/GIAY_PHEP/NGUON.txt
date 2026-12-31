@@ -1,0 +1,17 @@
+Dữ liệu ngôn ngữ đi kèm FocusDesk
+
+Viet74K.txt: danh sách từ tiếng Việt của Hồ Ngọc Đức, bản ngày 16/09/2003, không sửa gì.
+  Trang gốc: www.informatik.uni-leipzig.de/~duc/software/misc/wordlist.html (nay không mở được, bản lưu 19/09/2024 ở web.archive.org).
+  Tệp gốc: vn_words.zip trên trang đó (bản lưu 18/01/2006). Viet74K.txt trong zip giống từng byte với tệp ở đây,
+  SHA-256 b83d49308336f12ca46d06287d8db6e2cdc7a725d9a9dac56930051775fafb90.
+  Giấy phép, nguyên văn trên trang: "The word list is distributed under GNU General Public License.", không ghi số phiên bản.
+  Điều 9 của GPL 2 (toàn văn trong Viet74K-GPL2.txt) cho người nhận chọn phiên bản bất kì khi tác giả không ghi số.
+  FocusDesk dùng danh sách này theo GPL phiên bản 3.
+
+thong_dung_en.json: độ thông dụng của từ tiếng Anh, trích từ wordfreq của Robyn Speer, github.com/rspeer/wordfreq.
+  Dữ liệu theo giấy phép CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Nguồn, giấy phép và phần đã thay đổi được ghi ngay trong tệp JSON đó.
+  wordfreq có dùng SUBTLEX của Marc Brysbaert và cộng sự (dữ liệu ai cũng dùng được miễn phí), OpenSubtitles (opensubtitles.org),
+  Google Books Ngrams (books.google.com/ngrams), Wikipedia, Leeds Internet Corpus và ParaCrawl.
+
+thong_dung.json: số bài chứa mỗi từ, đếm từ 6626 bài Wikipedia tiếng Việt, github.com/undertheseanlp/corpus.viwiki.

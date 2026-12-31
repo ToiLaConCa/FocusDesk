@@ -1,0 +1,24 @@
+FocusDesk
+Copyright (C) 2026 ToiLaConCa
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License, version 3, as published by the
+Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License in the LICENSE file for
+more details.
+
+Third-party components keep their own copyright and licences:
+- word lists: backend/qgen/GIAY_PHEP/
+- fonts: frontend/fonts/boss/ and packaging/app/giay_phep/
+- libraries in the packaged app: packaging/app/giay_phep/, and the full list in
+  the About page of the app
+
+backend/qgen/thong_dung.json holds word and phrase counts, no article text. They
+were counted from 6,626 articles of the Vietnamese Wikipedia, collected in
+https://github.com/undertheseanlp/corpus.viwiki (last changed in May 2017), by
+the contributors of https://vi.wikipedia.org. The text of Wikipedia was then
+under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) and is now
+under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).

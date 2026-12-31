@@ -1,0 +1,721 @@
+param_set,lapse_model,scheduler,day,mean_retention,reviews
+fast-forget,reset,leitner,1,1.000000,100
+fast-forget,reset,leitner,2,0.904268,87
+fast-forget,reset,leitner,3,0.962779,96
+fast-forget,reset,leitner,4,0.972085,97
+fast-forget,reset,leitner,5,1.000000,100
+fast-forget,reset,leitner,6,0.981390,98
+fast-forget,reset,leitner,7,0.972085,97
+fast-forget,reset,leitner,8,0.990695,99
+fast-forget,reset,leitner,9,1.000000,100
+fast-forget,reset,leitner,10,0.990695,99
+fast-forget,reset,leitner,11,0.990695,99
+fast-forget,reset,leitner,12,0.981390,98
+fast-forget,reset,leitner,13,0.981390,98
+fast-forget,reset,leitner,14,1.000000,100
+fast-forget,reset,leitner,15,0.990695,99
+fast-forget,reset,leitner,16,0.972085,97
+fast-forget,reset,leitner,17,0.981390,98
+fast-forget,reset,leitner,18,0.972085,97
+fast-forget,reset,leitner,19,0.953474,95
+fast-forget,reset,leitner,20,0.981390,98
+fast-forget,reset,leitner,21,0.972085,97
+fast-forget,reset,leitner,22,0.981390,98
+fast-forget,reset,leitner,23,1.000000,100
+fast-forget,reset,leitner,24,0.981390,98
+fast-forget,reset,leitner,25,0.990695,99
+fast-forget,reset,leitner,26,0.990695,99
+fast-forget,reset,leitner,27,0.953474,95
+fast-forget,reset,leitner,28,0.981390,98
+fast-forget,reset,leitner,29,0.981390,98
+fast-forget,reset,leitner,30,0.990695,99
+fast-forget,reset,leitner,31,0.981390,98
+fast-forget,reset,leitner,32,0.972085,97
+fast-forget,reset,leitner,33,0.990695,99
+fast-forget,reset,leitner,34,0.962779,96
+fast-forget,reset,leitner,35,0.981390,98
+fast-forget,reset,leitner,36,0.972085,97
+fast-forget,reset,leitner,37,0.972085,97
+fast-forget,reset,leitner,38,0.972085,97
+fast-forget,reset,leitner,39,0.990695,99
+fast-forget,reset,leitner,40,1.000000,100
+fast-forget,reset,leitner,41,0.962779,96
+fast-forget,reset,leitner,42,0.972085,97
+fast-forget,reset,leitner,43,0.990695,99
+fast-forget,reset,leitner,44,0.990695,99
+fast-forget,reset,leitner,45,0.990695,99
+fast-forget,reset,leitner,46,0.972085,97
+fast-forget,reset,leitner,47,0.962779,96
+fast-forget,reset,leitner,48,0.981390,98
+fast-forget,reset,leitner,49,0.990695,99
+fast-forget,reset,leitner,50,1.000000,100
+fast-forget,reset,leitner,51,0.962779,96
+fast-forget,reset,leitner,52,1.000000,100
+fast-forget,reset,leitner,53,0.990695,99
+fast-forget,reset,leitner,54,0.990695,99
+fast-forget,reset,leitner,55,0.990695,99
+fast-forget,reset,leitner,56,0.981390,98
+fast-forget,reset,leitner,57,0.990695,99
+fast-forget,reset,leitner,58,0.981390,98
+fast-forget,reset,leitner,59,0.962779,96
+fast-forget,reset,leitner,60,0.990695,99
+fast-forget,reset,fixed-expanding,1,1.000000,100
+fast-forget,reset,fixed-expanding,2,0.050202,0
+fast-forget,reset,fixed-expanding,3,0.009325,0
+fast-forget,reset,fixed-expanding,4,1.000000,100
+fast-forget,reset,fixed-expanding,5,0.018316,0
+fast-forget,reset,fixed-expanding,6,0.000335,0
+fast-forget,reset,fixed-expanding,7,0.000006,0
+fast-forget,reset,fixed-expanding,8,0.000000,0
+fast-forget,reset,fixed-expanding,9,0.000000,0
+fast-forget,reset,fixed-expanding,10,0.000000,0
+fast-forget,reset,fixed-expanding,11,1.000000,100
+fast-forget,reset,fixed-expanding,12,0.018316,0
+fast-forget,reset,fixed-expanding,13,0.000335,0
+fast-forget,reset,fixed-expanding,14,0.000006,0
+fast-forget,reset,fixed-expanding,15,0.000000,0
+fast-forget,reset,fixed-expanding,16,0.000000,0
+fast-forget,reset,fixed-expanding,17,0.000000,0
+fast-forget,reset,fixed-expanding,18,0.000000,0
+fast-forget,reset,fixed-expanding,19,0.000000,0
+fast-forget,reset,fixed-expanding,20,0.000000,0
+fast-forget,reset,fixed-expanding,21,0.000000,0
+fast-forget,reset,fixed-expanding,22,0.000000,0
+fast-forget,reset,fixed-expanding,23,0.000000,0
+fast-forget,reset,fixed-expanding,24,0.000000,0
+fast-forget,reset,fixed-expanding,25,1.000000,100
+fast-forget,reset,fixed-expanding,26,0.018316,0
+fast-forget,reset,fixed-expanding,27,0.000335,0
+fast-forget,reset,fixed-expanding,28,0.000006,0
+fast-forget,reset,fixed-expanding,29,0.000000,0
+fast-forget,reset,fixed-expanding,30,0.000000,0
+fast-forget,reset,fixed-expanding,31,0.000000,0
+fast-forget,reset,fixed-expanding,32,0.000000,0
+fast-forget,reset,fixed-expanding,33,0.000000,0
+fast-forget,reset,fixed-expanding,34,0.000000,0
+fast-forget,reset,fixed-expanding,35,0.000000,0
+fast-forget,reset,fixed-expanding,36,0.000000,0
+fast-forget,reset,fixed-expanding,37,0.000000,0
+fast-forget,reset,fixed-expanding,38,0.000000,0
+fast-forget,reset,fixed-expanding,39,0.000000,0
+fast-forget,reset,fixed-expanding,40,0.000000,0
+fast-forget,reset,fixed-expanding,41,0.000000,0
+fast-forget,reset,fixed-expanding,42,0.000000,0
+fast-forget,reset,fixed-expanding,43,0.000000,0
+fast-forget,reset,fixed-expanding,44,0.000000,0
+fast-forget,reset,fixed-expanding,45,0.000000,0
+fast-forget,reset,fixed-expanding,46,0.000000,0
+fast-forget,reset,fixed-expanding,47,0.000000,0
+fast-forget,reset,fixed-expanding,48,0.000000,0
+fast-forget,reset,fixed-expanding,49,0.000000,0
+fast-forget,reset,fixed-expanding,50,0.000000,0
+fast-forget,reset,fixed-expanding,51,0.000000,0
+fast-forget,reset,fixed-expanding,52,0.000000,0
+fast-forget,reset,fixed-expanding,53,0.000000,0
+fast-forget,reset,fixed-expanding,54,0.000000,0
+fast-forget,reset,fixed-expanding,55,1.000000,100
+fast-forget,reset,fixed-expanding,56,0.018316,0
+fast-forget,reset,fixed-expanding,57,0.000335,0
+fast-forget,reset,fixed-expanding,58,0.000006,0
+fast-forget,reset,fixed-expanding,59,0.000000,0
+fast-forget,reset,fixed-expanding,60,0.000000,0
+fast-forget,reset,sm2,1,1.000000,100
+fast-forget,reset,sm2,2,1.000000,100
+fast-forget,reset,sm2,3,0.982333,97
+fast-forget,reset,sm2,4,0.975070,97
+fast-forget,reset,sm2,5,0.972085,97
+fast-forget,reset,sm2,6,0.970857,97
+fast-forget,reset,sm2,7,0.970352,97
+fast-forget,reset,sm2,8,1.000000,100
+fast-forget,reset,sm2,9,1.000000,100
+fast-forget,reset,sm2,10,1.000000,100
+fast-forget,reset,sm2,11,1.000000,100
+fast-forget,reset,sm2,12,1.000000,100
+fast-forget,reset,sm2,13,1.000000,100
+fast-forget,reset,sm2,14,1.000000,100
+fast-forget,reset,sm2,15,1.000000,100
+fast-forget,reset,sm2,16,1.000000,100
+fast-forget,reset,sm2,17,1.000000,100
+fast-forget,reset,sm2,18,1.000000,100
+fast-forget,reset,sm2,19,1.000000,100
+fast-forget,reset,sm2,20,0.991690,99
+fast-forget,reset,sm2,21,0.990286,99
+fast-forget,reset,sm2,22,0.990048,99
+fast-forget,reset,sm2,23,0.990008,99
+fast-forget,reset,sm2,24,0.990001,99
+fast-forget,reset,sm2,25,1.000000,100
+fast-forget,reset,sm2,26,0.991690,99
+fast-forget,reset,sm2,27,0.990286,99
+fast-forget,reset,sm2,28,0.990048,99
+fast-forget,reset,sm2,29,0.981698,98
+fast-forget,reset,sm2,30,0.980287,98
+fast-forget,reset,sm2,31,0.990048,99
+fast-forget,reset,sm2,32,0.990008,99
+fast-forget,reset,sm2,33,0.981692,98
+fast-forget,reset,sm2,34,0.990286,99
+fast-forget,reset,sm2,35,0.990048,99
+fast-forget,reset,sm2,36,0.981698,98
+fast-forget,reset,sm2,37,0.980287,98
+fast-forget,reset,sm2,38,0.990048,99
+fast-forget,reset,sm2,39,0.990008,99
+fast-forget,reset,sm2,40,0.990001,99
+fast-forget,reset,sm2,41,1.000000,100
+fast-forget,reset,sm2,42,1.000000,100
+fast-forget,reset,sm2,43,1.000000,100
+fast-forget,reset,sm2,44,1.000000,100
+fast-forget,reset,sm2,45,1.000000,100
+fast-forget,reset,sm2,46,1.000000,100
+fast-forget,reset,sm2,47,1.000000,100
+fast-forget,reset,sm2,48,1.000000,100
+fast-forget,reset,sm2,49,1.000000,100
+fast-forget,reset,sm2,50,0.991690,99
+fast-forget,reset,sm2,51,0.990286,99
+fast-forget,reset,sm2,52,0.990048,99
+fast-forget,reset,sm2,53,0.990008,99
+fast-forget,reset,sm2,54,0.990001,99
+fast-forget,reset,sm2,55,1.000000,100
+fast-forget,reset,sm2,56,1.000000,100
+fast-forget,reset,sm2,57,1.000000,100
+fast-forget,reset,sm2,58,1.000000,100
+fast-forget,reset,sm2,59,1.000000,100
+fast-forget,reset,sm2,60,1.000000,100
+fast-forget,reset,fixed-3 (extra),1,0.135335,0
+fast-forget,reset,fixed-3 (extra),2,0.018316,0
+fast-forget,reset,fixed-3 (extra),3,1.000000,100
+fast-forget,reset,fixed-3 (extra),4,0.020768,0
+fast-forget,reset,fixed-3 (extra),5,0.001027,0
+fast-forget,reset,fixed-3 (extra),6,1.000000,100
+fast-forget,reset,fixed-3 (extra),7,0.018316,0
+fast-forget,reset,fixed-3 (extra),8,0.000335,0
+fast-forget,reset,fixed-3 (extra),9,1.000000,100
+fast-forget,reset,fixed-3 (extra),10,0.018316,0
+fast-forget,reset,fixed-3 (extra),11,0.000335,0
+fast-forget,reset,fixed-3 (extra),12,1.000000,100
+fast-forget,reset,fixed-3 (extra),13,0.018316,0
+fast-forget,reset,fixed-3 (extra),14,0.000335,0
+fast-forget,reset,fixed-3 (extra),15,1.000000,100
+fast-forget,reset,fixed-3 (extra),16,0.018316,0
+fast-forget,reset,fixed-3 (extra),17,0.000335,0
+fast-forget,reset,fixed-3 (extra),18,1.000000,100
+fast-forget,reset,fixed-3 (extra),19,0.018316,0
+fast-forget,reset,fixed-3 (extra),20,0.000335,0
+fast-forget,reset,fixed-3 (extra),21,1.000000,100
+fast-forget,reset,fixed-3 (extra),22,0.018316,0
+fast-forget,reset,fixed-3 (extra),23,0.000335,0
+fast-forget,reset,fixed-3 (extra),24,1.000000,100
+fast-forget,reset,fixed-3 (extra),25,0.018316,0
+fast-forget,reset,fixed-3 (extra),26,0.000335,0
+fast-forget,reset,fixed-3 (extra),27,1.000000,100
+fast-forget,reset,fixed-3 (extra),28,0.018316,0
+fast-forget,reset,fixed-3 (extra),29,0.000335,0
+fast-forget,reset,fixed-3 (extra),30,1.000000,100
+fast-forget,reset,fixed-3 (extra),31,0.018316,0
+fast-forget,reset,fixed-3 (extra),32,0.000335,0
+fast-forget,reset,fixed-3 (extra),33,1.000000,100
+fast-forget,reset,fixed-3 (extra),34,0.018316,0
+fast-forget,reset,fixed-3 (extra),35,0.000335,0
+fast-forget,reset,fixed-3 (extra),36,1.000000,100
+fast-forget,reset,fixed-3 (extra),37,0.018316,0
+fast-forget,reset,fixed-3 (extra),38,0.000335,0
+fast-forget,reset,fixed-3 (extra),39,1.000000,100
+fast-forget,reset,fixed-3 (extra),40,0.018316,0
+fast-forget,reset,fixed-3 (extra),41,0.000335,0
+fast-forget,reset,fixed-3 (extra),42,1.000000,100
+fast-forget,reset,fixed-3 (extra),43,0.018316,0
+fast-forget,reset,fixed-3 (extra),44,0.000335,0
+fast-forget,reset,fixed-3 (extra),45,1.000000,100
+fast-forget,reset,fixed-3 (extra),46,0.018316,0
+fast-forget,reset,fixed-3 (extra),47,0.000335,0
+fast-forget,reset,fixed-3 (extra),48,1.000000,100
+fast-forget,reset,fixed-3 (extra),49,0.018316,0
+fast-forget,reset,fixed-3 (extra),50,0.000335,0
+fast-forget,reset,fixed-3 (extra),51,1.000000,100
+fast-forget,reset,fixed-3 (extra),52,0.018316,0
+fast-forget,reset,fixed-3 (extra),53,0.000335,0
+fast-forget,reset,fixed-3 (extra),54,1.000000,100
+fast-forget,reset,fixed-3 (extra),55,0.018316,0
+fast-forget,reset,fixed-3 (extra),56,0.000335,0
+fast-forget,reset,fixed-3 (extra),57,1.000000,100
+fast-forget,reset,fixed-3 (extra),58,0.018316,0
+fast-forget,reset,fixed-3 (extra),59,0.000335,0
+fast-forget,reset,fixed-3 (extra),60,1.000000,100
+medium,reset,leitner,1,1.000000,100
+medium,reset,leitner,2,0.885894,71
+medium,reset,leitner,3,0.924146,88
+medium,reset,leitner,4,0.943747,82
+medium,reset,leitner,5,0.850935,70
+medium,reset,leitner,6,0.850277,74
+medium,reset,leitner,7,0.932445,90
+medium,reset,leitner,8,0.964496,92
+medium,reset,leitner,9,0.930816,87
+medium,reset,leitner,10,0.839142,74
+medium,reset,leitner,11,0.928410,88
+medium,reset,leitner,12,0.933814,89
+medium,reset,leitner,13,0.925137,86
+medium,reset,leitner,14,0.896744,82
+medium,reset,leitner,15,0.900442,84
+medium,reset,leitner,16,0.910389,85
+medium,reset,leitner,17,0.924669,87
+medium,reset,leitner,18,0.880166,81
+medium,reset,leitner,19,0.902514,85
+medium,reset,leitner,20,0.903336,83
+medium,reset,leitner,21,0.923953,86
+medium,reset,leitner,22,0.864316,77
+medium,reset,leitner,23,0.911807,85
+medium,reset,leitner,24,0.905493,82
+medium,reset,leitner,25,0.885656,80
+medium,reset,leitner,26,0.889961,82
+medium,reset,leitner,27,0.875048,80
+medium,reset,leitner,28,0.862049,78
+medium,reset,leitner,29,0.893028,83
+medium,reset,leitner,30,0.888381,82
+medium,reset,leitner,31,0.879177,81
+medium,reset,leitner,32,0.851452,76
+medium,reset,leitner,33,0.903805,84
+medium,reset,leitner,34,0.913565,85
+medium,reset,leitner,35,0.868199,78
+medium,reset,leitner,36,0.920525,87
+medium,reset,leitner,37,0.865266,76
+medium,reset,leitner,38,0.917079,85
+medium,reset,leitner,39,0.876160,80
+medium,reset,leitner,40,0.882550,81
+medium,reset,leitner,41,0.892009,82
+medium,reset,leitner,42,0.914547,86
+medium,reset,leitner,43,0.900205,84
+medium,reset,leitner,44,0.902289,84
+medium,reset,leitner,45,0.928496,88
+medium,reset,leitner,46,0.892224,83
+medium,reset,leitner,47,0.920757,88
+medium,reset,leitner,48,0.931305,88
+medium,reset,leitner,49,0.894589,81
+medium,reset,leitner,50,0.911270,86
+medium,reset,leitner,51,0.886009,82
+medium,reset,leitner,52,0.936962,89
+medium,reset,leitner,53,0.901997,81
+medium,reset,leitner,54,0.895468,82
+medium,reset,leitner,55,0.858667,77
+medium,reset,leitner,56,0.890178,82
+medium,reset,leitner,57,0.871971,79
+medium,reset,leitner,58,0.872291,81
+medium,reset,leitner,59,0.851495,78
+medium,reset,leitner,60,0.928783,88
+medium,reset,fixed-expanding,1,1.000000,100
+medium,reset,fixed-expanding,2,0.271982,0
+medium,reset,fixed-expanding,3,0.119689,0
+medium,reset,fixed-expanding,4,1.000000,100
+medium,reset,fixed-expanding,5,0.186813,0
+medium,reset,fixed-expanding,6,0.065373,0
+medium,reset,fixed-expanding,7,0.040070,0
+medium,reset,fixed-expanding,8,0.029739,0
+medium,reset,fixed-expanding,9,0.022962,0
+medium,reset,fixed-expanding,10,0.017856,0
+medium,reset,fixed-expanding,11,1.000000,100
+medium,reset,fixed-expanding,12,0.150279,0
+medium,reset,fixed-expanding,13,0.033525,0
+medium,reset,fixed-expanding,14,0.016175,0
+medium,reset,fixed-expanding,15,0.012459,0
+medium,reset,fixed-expanding,16,0.010750,0
+medium,reset,fixed-expanding,17,0.009453,0
+medium,reset,fixed-expanding,18,0.008338,0
+medium,reset,fixed-expanding,19,0.007358,0
+medium,reset,fixed-expanding,20,0.006493,0
+medium,reset,fixed-expanding,21,0.005730,0
+medium,reset,fixed-expanding,22,0.005057,0
+medium,reset,fixed-expanding,23,0.004463,0
+medium,reset,fixed-expanding,24,0.003938,0
+medium,reset,fixed-expanding,25,1.000000,100
+medium,reset,fixed-expanding,26,0.135335,0
+medium,reset,fixed-expanding,27,0.018316,0
+medium,reset,fixed-expanding,28,0.002479,0
+medium,reset,fixed-expanding,29,0.000335,0
+medium,reset,fixed-expanding,30,0.000045,0
+medium,reset,fixed-expanding,31,0.000006,0
+medium,reset,fixed-expanding,32,0.000001,0
+medium,reset,fixed-expanding,33,0.000000,0
+medium,reset,fixed-expanding,34,0.000000,0
+medium,reset,fixed-expanding,35,0.000000,0
+medium,reset,fixed-expanding,36,0.000000,0
+medium,reset,fixed-expanding,37,0.000000,0
+medium,reset,fixed-expanding,38,0.000000,0
+medium,reset,fixed-expanding,39,0.000000,0
+medium,reset,fixed-expanding,40,0.000000,0
+medium,reset,fixed-expanding,41,0.000000,0
+medium,reset,fixed-expanding,42,0.000000,0
+medium,reset,fixed-expanding,43,0.000000,0
+medium,reset,fixed-expanding,44,0.000000,0
+medium,reset,fixed-expanding,45,0.000000,0
+medium,reset,fixed-expanding,46,0.000000,0
+medium,reset,fixed-expanding,47,0.000000,0
+medium,reset,fixed-expanding,48,0.000000,0
+medium,reset,fixed-expanding,49,0.000000,0
+medium,reset,fixed-expanding,50,0.000000,0
+medium,reset,fixed-expanding,51,0.000000,0
+medium,reset,fixed-expanding,52,0.000000,0
+medium,reset,fixed-expanding,53,0.000000,0
+medium,reset,fixed-expanding,54,0.000000,0
+medium,reset,fixed-expanding,55,1.000000,100
+medium,reset,fixed-expanding,56,0.135335,0
+medium,reset,fixed-expanding,57,0.018316,0
+medium,reset,fixed-expanding,58,0.002479,0
+medium,reset,fixed-expanding,59,0.000335,0
+medium,reset,fixed-expanding,60,0.000045,0
+medium,reset,sm2,1,1.000000,100
+medium,reset,sm2,2,1.000000,100
+medium,reset,sm2,3,0.955760,80
+medium,reset,sm2,4,0.893763,73
+medium,reset,sm2,5,0.834486,69
+medium,reset,sm2,6,0.778171,65
+medium,reset,sm2,7,0.732545,63
+medium,reset,sm2,8,0.849573,81
+medium,reset,sm2,9,0.889123,83
+medium,reset,sm2,10,0.899370,84
+medium,reset,sm2,11,0.916531,87
+medium,reset,sm2,12,0.907178,85
+medium,reset,sm2,13,0.896902,84
+medium,reset,sm2,14,0.890079,84
+medium,reset,sm2,15,0.887053,83
+medium,reset,sm2,16,0.867476,81
+medium,reset,sm2,17,0.879388,83
+medium,reset,sm2,18,0.876455,82
+medium,reset,sm2,19,0.856758,79
+medium,reset,sm2,20,0.853276,78
+medium,reset,sm2,21,0.863354,81
+medium,reset,sm2,22,0.847056,79
+medium,reset,sm2,23,0.851924,80
+medium,reset,sm2,24,0.875936,84
+medium,reset,sm2,25,0.888676,85
+medium,reset,sm2,26,0.873315,82
+medium,reset,sm2,27,0.882886,84
+medium,reset,sm2,28,0.894368,85
+medium,reset,sm2,29,0.868262,81
+medium,reset,sm2,30,0.855357,79
+medium,reset,sm2,31,0.873562,81
+medium,reset,sm2,32,0.849858,78
+medium,reset,sm2,33,0.832832,77
+medium,reset,sm2,34,0.838487,77
+medium,reset,sm2,35,0.850947,79
+medium,reset,sm2,36,0.846550,79
+medium,reset,sm2,37,0.866185,82
+medium,reset,sm2,38,0.849092,79
+medium,reset,sm2,39,0.885292,84
+medium,reset,sm2,40,0.873252,82
+medium,reset,sm2,41,0.870960,82
+medium,reset,sm2,42,0.874472,83
+medium,reset,sm2,43,0.891134,84
+medium,reset,sm2,44,0.873928,81
+medium,reset,sm2,45,0.854251,77
+medium,reset,sm2,46,0.846885,77
+medium,reset,sm2,47,0.817760,74
+medium,reset,sm2,48,0.814025,74
+medium,reset,sm2,49,0.818900,76
+medium,reset,sm2,50,0.857074,81
+medium,reset,sm2,51,0.877706,83
+medium,reset,sm2,52,0.894022,84
+medium,reset,sm2,53,0.902892,85
+medium,reset,sm2,54,0.886593,82
+medium,reset,sm2,55,0.867827,80
+medium,reset,sm2,56,0.843837,77
+medium,reset,sm2,57,0.854786,80
+medium,reset,sm2,58,0.830830,75
+medium,reset,sm2,59,0.824933,75
+medium,reset,sm2,60,0.843012,79
+medium,reset,fixed-3 (extra),1,0.367879,0
+medium,reset,fixed-3 (extra),2,0.135335,0
+medium,reset,fixed-3 (extra),3,1.000000,100
+medium,reset,fixed-3 (extra),4,0.182455,0
+medium,reset,fixed-3 (extra),5,0.053272,0
+medium,reset,fixed-3 (extra),6,1.000000,100
+medium,reset,fixed-3 (extra),7,0.135335,0
+medium,reset,fixed-3 (extra),8,0.018316,0
+medium,reset,fixed-3 (extra),9,1.000000,100
+medium,reset,fixed-3 (extra),10,0.135335,0
+medium,reset,fixed-3 (extra),11,0.018316,0
+medium,reset,fixed-3 (extra),12,1.000000,100
+medium,reset,fixed-3 (extra),13,0.135335,0
+medium,reset,fixed-3 (extra),14,0.018316,0
+medium,reset,fixed-3 (extra),15,1.000000,100
+medium,reset,fixed-3 (extra),16,0.135335,0
+medium,reset,fixed-3 (extra),17,0.018316,0
+medium,reset,fixed-3 (extra),18,1.000000,100
+medium,reset,fixed-3 (extra),19,0.137661,0
+medium,reset,fixed-3 (extra),20,0.019486,0
+medium,reset,fixed-3 (extra),21,1.000000,100
+medium,reset,fixed-3 (extra),22,0.135335,0
+medium,reset,fixed-3 (extra),23,0.018316,0
+medium,reset,fixed-3 (extra),24,1.000000,100
+medium,reset,fixed-3 (extra),25,0.135335,0
+medium,reset,fixed-3 (extra),26,0.018316,0
+medium,reset,fixed-3 (extra),27,1.000000,100
+medium,reset,fixed-3 (extra),28,0.135335,0
+medium,reset,fixed-3 (extra),29,0.018316,0
+medium,reset,fixed-3 (extra),30,1.000000,100
+medium,reset,fixed-3 (extra),31,0.135335,0
+medium,reset,fixed-3 (extra),32,0.018316,0
+medium,reset,fixed-3 (extra),33,1.000000,100
+medium,reset,fixed-3 (extra),34,0.135335,0
+medium,reset,fixed-3 (extra),35,0.018316,0
+medium,reset,fixed-3 (extra),36,1.000000,100
+medium,reset,fixed-3 (extra),37,0.137661,0
+medium,reset,fixed-3 (extra),38,0.019486,0
+medium,reset,fixed-3 (extra),39,1.000000,100
+medium,reset,fixed-3 (extra),40,0.135335,0
+medium,reset,fixed-3 (extra),41,0.018316,0
+medium,reset,fixed-3 (extra),42,1.000000,100
+medium,reset,fixed-3 (extra),43,0.135335,0
+medium,reset,fixed-3 (extra),44,0.018316,0
+medium,reset,fixed-3 (extra),45,1.000000,100
+medium,reset,fixed-3 (extra),46,0.135335,0
+medium,reset,fixed-3 (extra),47,0.018316,0
+medium,reset,fixed-3 (extra),48,1.000000,100
+medium,reset,fixed-3 (extra),49,0.135335,0
+medium,reset,fixed-3 (extra),50,0.018316,0
+medium,reset,fixed-3 (extra),51,1.000000,100
+medium,reset,fixed-3 (extra),52,0.137661,0
+medium,reset,fixed-3 (extra),53,0.019486,0
+medium,reset,fixed-3 (extra),54,1.000000,100
+medium,reset,fixed-3 (extra),55,0.135335,0
+medium,reset,fixed-3 (extra),56,0.018316,0
+medium,reset,fixed-3 (extra),57,1.000000,100
+medium,reset,fixed-3 (extra),58,0.135335,0
+medium,reset,fixed-3 (extra),59,0.018316,0
+medium,reset,fixed-3 (extra),60,1.000000,100
+slow-forget,reset,leitner,1,1.000000,100
+slow-forget,reset,leitner,2,0.885800,37
+slow-forget,reset,leitner,3,0.940658,82
+slow-forget,reset,leitner,4,0.939797,48
+slow-forget,reset,leitner,5,0.881735,36
+slow-forget,reset,leitner,6,0.838174,32
+slow-forget,reset,leitner,7,0.927455,74
+slow-forget,reset,leitner,8,0.926465,42
+slow-forget,reset,leitner,9,0.907115,39
+slow-forget,reset,leitner,10,0.885294,35
+slow-forget,reset,leitner,11,0.903680,40
+slow-forget,reset,leitner,12,0.888402,38
+slow-forget,reset,leitner,13,0.856939,32
+slow-forget,reset,leitner,14,0.844827,31
+slow-forget,reset,leitner,15,0.904178,62
+slow-forget,reset,leitner,16,0.902300,37
+slow-forget,reset,leitner,17,0.876546,32
+slow-forget,reset,leitner,18,0.912676,40
+slow-forget,reset,leitner,19,0.916833,38
+slow-forget,reset,leitner,20,0.900410,36
+slow-forget,reset,leitner,21,0.910031,41
+slow-forget,reset,leitner,22,0.887316,34
+slow-forget,reset,leitner,23,0.884777,34
+slow-forget,reset,leitner,24,0.879543,33
+slow-forget,reset,leitner,25,0.860933,28
+slow-forget,reset,leitner,26,0.859718,28
+slow-forget,reset,leitner,27,0.886658,36
+slow-forget,reset,leitner,28,0.866760,29
+slow-forget,reset,leitner,29,0.831420,23
+slow-forget,reset,leitner,30,0.851190,31
+slow-forget,reset,leitner,31,0.907767,57
+slow-forget,reset,leitner,32,0.904243,39
+slow-forget,reset,leitner,33,0.867114,30
+slow-forget,reset,leitner,34,0.900605,39
+slow-forget,reset,leitner,35,0.895869,33
+slow-forget,reset,leitner,36,0.892143,33
+slow-forget,reset,leitner,37,0.890864,35
+slow-forget,reset,leitner,38,0.896120,35
+slow-forget,reset,leitner,39,0.899096,33
+slow-forget,reset,leitner,40,0.886943,27
+slow-forget,reset,leitner,41,0.910798,38
+slow-forget,reset,leitner,42,0.871415,26
+slow-forget,reset,leitner,43,0.893053,35
+slow-forget,reset,leitner,44,0.889810,31
+slow-forget,reset,leitner,45,0.864185,24
+slow-forget,reset,leitner,46,0.866572,25
+slow-forget,reset,leitner,47,0.905040,52
+slow-forget,reset,leitner,48,0.878041,27
+slow-forget,reset,leitner,49,0.874786,29
+slow-forget,reset,leitner,50,0.881085,29
+slow-forget,reset,leitner,51,0.913051,34
+slow-forget,reset,leitner,52,0.904447,31
+slow-forget,reset,leitner,53,0.884885,27
+slow-forget,reset,leitner,54,0.898856,32
+slow-forget,reset,leitner,55,0.892229,30
+slow-forget,reset,leitner,56,0.901271,31
+slow-forget,reset,leitner,57,0.902461,31
+slow-forget,reset,leitner,58,0.909891,33
+slow-forget,reset,leitner,59,0.872543,23
+slow-forget,reset,leitner,60,0.900608,32
+slow-forget,reset,fixed-expanding,1,1.000000,100
+slow-forget,reset,fixed-expanding,2,0.651916,0
+slow-forget,reset,fixed-expanding,3,0.472376,0
+slow-forget,reset,fixed-expanding,4,1.000000,100
+slow-forget,reset,fixed-expanding,5,0.610152,0
+slow-forget,reset,fixed-expanding,6,0.445815,0
+slow-forget,reset,fixed-expanding,7,0.366802,0
+slow-forget,reset,fixed-expanding,8,0.321113,0
+slow-forget,reset,fixed-expanding,9,0.289300,0
+slow-forget,reset,fixed-expanding,10,0.263974,0
+slow-forget,reset,fixed-expanding,11,1.000000,100
+slow-forget,reset,fixed-expanding,12,0.530049,0
+slow-forget,reset,fixed-expanding,13,0.352056,0
+slow-forget,reset,fixed-expanding,14,0.281630,0
+slow-forget,reset,fixed-expanding,15,0.250931,0
+slow-forget,reset,fixed-expanding,16,0.234998,0
+slow-forget,reset,fixed-expanding,17,0.224642,0
+slow-forget,reset,fixed-expanding,18,0.216481,0
+slow-forget,reset,fixed-expanding,19,0.209263,0
+slow-forget,reset,fixed-expanding,20,0.202526,0
+slow-forget,reset,fixed-expanding,21,0.196093,0
+slow-forget,reset,fixed-expanding,22,0.189898,0
+slow-forget,reset,fixed-expanding,23,0.183910,0
+slow-forget,reset,fixed-expanding,24,0.178115,0
+slow-forget,reset,fixed-expanding,25,1.000000,100
+slow-forget,reset,fixed-expanding,26,0.491760,0
+slow-forget,reset,fixed-expanding,27,0.303213,0
+slow-forget,reset,fixed-expanding,28,0.232295,0
+slow-forget,reset,fixed-expanding,29,0.204670,0
+slow-forget,reset,fixed-expanding,30,0.192991,0
+slow-forget,reset,fixed-expanding,31,0.187198,0
+slow-forget,reset,fixed-expanding,32,0.183589,0
+slow-forget,reset,fixed-expanding,33,0.180802,0
+slow-forget,reset,fixed-expanding,34,0.178336,0
+slow-forget,reset,fixed-expanding,35,0.176007,0
+slow-forget,reset,fixed-expanding,36,0.173746,0
+slow-forget,reset,fixed-expanding,37,0.171528,0
+slow-forget,reset,fixed-expanding,38,0.169343,0
+slow-forget,reset,fixed-expanding,39,0.167188,0
+slow-forget,reset,fixed-expanding,40,0.165062,0
+slow-forget,reset,fixed-expanding,41,0.162962,0
+slow-forget,reset,fixed-expanding,42,0.160889,0
+slow-forget,reset,fixed-expanding,43,0.158843,0
+slow-forget,reset,fixed-expanding,44,0.156823,0
+slow-forget,reset,fixed-expanding,45,0.154828,0
+slow-forget,reset,fixed-expanding,46,0.152859,0
+slow-forget,reset,fixed-expanding,47,0.150915,0
+slow-forget,reset,fixed-expanding,48,0.148996,0
+slow-forget,reset,fixed-expanding,49,0.147101,0
+slow-forget,reset,fixed-expanding,50,0.145230,0
+slow-forget,reset,fixed-expanding,51,0.143383,0
+slow-forget,reset,fixed-expanding,52,0.141559,0
+slow-forget,reset,fixed-expanding,53,0.139759,0
+slow-forget,reset,fixed-expanding,54,0.137981,0
+slow-forget,reset,fixed-expanding,55,1.000000,100
+slow-forget,reset,fixed-expanding,56,0.436851,0
+slow-forget,reset,fixed-expanding,57,0.229328,0
+slow-forget,reset,fixed-expanding,58,0.152634,0
+slow-forget,reset,fixed-expanding,59,0.124071,0
+slow-forget,reset,fixed-expanding,60,0.113217,0
+slow-forget,reset,sm2,1,1.000000,100
+slow-forget,reset,sm2,2,1.000000,100
+slow-forget,reset,sm2,3,0.958483,46
+slow-forget,reset,sm2,4,0.905372,36
+slow-forget,reset,sm2,5,0.842608,26
+slow-forget,reset,sm2,6,0.773307,17
+slow-forget,reset,sm2,7,0.703062,11
+slow-forget,reset,sm2,8,0.843964,63
+slow-forget,reset,sm2,9,0.859211,37
+slow-forget,reset,sm2,10,0.882679,42
+slow-forget,reset,sm2,11,0.903559,45
+slow-forget,reset,sm2,12,0.903013,42
+slow-forget,reset,sm2,13,0.876512,37
+slow-forget,reset,sm2,14,0.856372,36
+slow-forget,reset,sm2,15,0.810448,26
+slow-forget,reset,sm2,16,0.782261,25
+slow-forget,reset,sm2,17,0.777148,25
+slow-forget,reset,sm2,18,0.759068,22
+slow-forget,reset,sm2,19,0.731002,18
+slow-forget,reset,sm2,20,0.737814,23
+slow-forget,reset,sm2,21,0.721125,20
+slow-forget,reset,sm2,22,0.861739,60
+slow-forget,reset,sm2,23,0.892925,47
+slow-forget,reset,sm2,24,0.880479,46
+slow-forget,reset,sm2,25,0.859190,42
+slow-forget,reset,sm2,26,0.854287,39
+slow-forget,reset,sm2,27,0.824610,34
+slow-forget,reset,sm2,28,0.815524,30
+slow-forget,reset,sm2,29,0.795540,24
+slow-forget,reset,sm2,30,0.805322,31
+slow-forget,reset,sm2,31,0.831609,37
+slow-forget,reset,sm2,32,0.827319,34
+slow-forget,reset,sm2,33,0.851100,37
+slow-forget,reset,sm2,34,0.868637,41
+slow-forget,reset,sm2,35,0.840526,36
+slow-forget,reset,sm2,36,0.824929,33
+slow-forget,reset,sm2,37,0.806957,29
+slow-forget,reset,sm2,38,0.814259,32
+slow-forget,reset,sm2,39,0.792755,28
+slow-forget,reset,sm2,40,0.776269,27
+slow-forget,reset,sm2,41,0.792017,33
+slow-forget,reset,sm2,42,0.830509,38
+slow-forget,reset,sm2,43,0.839898,31
+slow-forget,reset,sm2,44,0.828955,28
+slow-forget,reset,sm2,45,0.809485,26
+slow-forget,reset,sm2,46,0.787183,24
+slow-forget,reset,sm2,47,0.780524,24
+slow-forget,reset,sm2,48,0.788910,24
+slow-forget,reset,sm2,49,0.785318,22
+slow-forget,reset,sm2,50,0.773775,20
+slow-forget,reset,sm2,51,0.757563,17
+slow-forget,reset,sm2,52,0.778709,24
+slow-forget,reset,sm2,53,0.852962,44
+slow-forget,reset,sm2,54,0.858860,31
+slow-forget,reset,sm2,55,0.877058,35
+slow-forget,reset,sm2,56,0.866754,26
+slow-forget,reset,sm2,57,0.866403,28
+slow-forget,reset,sm2,58,0.851455,26
+slow-forget,reset,sm2,59,0.825985,22
+slow-forget,reset,sm2,60,0.834030,29
+slow-forget,reset,fixed-3 (extra),1,0.606531,0
+slow-forget,reset,fixed-3 (extra),2,0.367879,0
+slow-forget,reset,fixed-3 (extra),3,1.000000,100
+slow-forget,reset,fixed-3 (extra),4,0.453541,0
+slow-forget,reset,fixed-3 (extra),5,0.236982,0
+slow-forget,reset,fixed-3 (extra),6,1.000000,100
+slow-forget,reset,fixed-3 (extra),7,0.461231,0
+slow-forget,reset,fixed-3 (extra),8,0.250500,0
+slow-forget,reset,fixed-3 (extra),9,1.000000,100
+slow-forget,reset,fixed-3 (extra),10,0.453913,0
+slow-forget,reset,fixed-3 (extra),11,0.245237,0
+slow-forget,reset,fixed-3 (extra),12,1.000000,100
+slow-forget,reset,fixed-3 (extra),13,0.471832,0
+slow-forget,reset,fixed-3 (extra),14,0.268820,0
+slow-forget,reset,fixed-3 (extra),15,1.000000,100
+slow-forget,reset,fixed-3 (extra),16,0.458722,0
+slow-forget,reset,fixed-3 (extra),17,0.253744,0
+slow-forget,reset,fixed-3 (extra),18,1.000000,100
+slow-forget,reset,fixed-3 (extra),19,0.445695,0
+slow-forget,reset,fixed-3 (extra),20,0.236473,0
+slow-forget,reset,fixed-3 (extra),21,1.000000,100
+slow-forget,reset,fixed-3 (extra),22,0.456897,0
+slow-forget,reset,fixed-3 (extra),23,0.249274,0
+slow-forget,reset,fixed-3 (extra),24,1.000000,100
+slow-forget,reset,fixed-3 (extra),25,0.446163,0
+slow-forget,reset,fixed-3 (extra),26,0.238611,0
+slow-forget,reset,fixed-3 (extra),27,1.000000,100
+slow-forget,reset,fixed-3 (extra),28,0.450439,0
+slow-forget,reset,fixed-3 (extra),29,0.244042,0
+slow-forget,reset,fixed-3 (extra),30,1.000000,100
+slow-forget,reset,fixed-3 (extra),31,0.457628,0
+slow-forget,reset,fixed-3 (extra),32,0.253737,0
+slow-forget,reset,fixed-3 (extra),33,1.000000,100
+slow-forget,reset,fixed-3 (extra),34,0.461115,0
+slow-forget,reset,fixed-3 (extra),35,0.256443,0
+slow-forget,reset,fixed-3 (extra),36,1.000000,100
+slow-forget,reset,fixed-3 (extra),37,0.468230,0
+slow-forget,reset,fixed-3 (extra),38,0.265995,0
+slow-forget,reset,fixed-3 (extra),39,1.000000,100
+slow-forget,reset,fixed-3 (extra),40,0.462367,0
+slow-forget,reset,fixed-3 (extra),41,0.260082,0
+slow-forget,reset,fixed-3 (extra),42,1.000000,100
+slow-forget,reset,fixed-3 (extra),43,0.457252,0
+slow-forget,reset,fixed-3 (extra),44,0.255488,0
+slow-forget,reset,fixed-3 (extra),45,1.000000,100
+slow-forget,reset,fixed-3 (extra),46,0.461880,0
+slow-forget,reset,fixed-3 (extra),47,0.259762,0
+slow-forget,reset,fixed-3 (extra),48,1.000000,100
+slow-forget,reset,fixed-3 (extra),49,0.478983,0
+slow-forget,reset,fixed-3 (extra),50,0.278551,0
+slow-forget,reset,fixed-3 (extra),51,1.000000,100
+slow-forget,reset,fixed-3 (extra),52,0.487775,0
+slow-forget,reset,fixed-3 (extra),53,0.289266,0
+slow-forget,reset,fixed-3 (extra),54,1.000000,100
+slow-forget,reset,fixed-3 (extra),55,0.477522,0
+slow-forget,reset,fixed-3 (extra),56,0.279528,0
+slow-forget,reset,fixed-3 (extra),57,1.000000,100
+slow-forget,reset,fixed-3 (extra),58,0.500193,0
+slow-forget,reset,fixed-3 (extra),59,0.307329,0
+slow-forget,reset,fixed-3 (extra),60,1.000000,100

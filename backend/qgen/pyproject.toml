@@ -1,0 +1,24 @@
+# Thư mục này là một package độc lập, không import gì từ app:  pip install backend/qgen
+# App dùng thẳng thư mục này dưới tên backend.qgen, nên chỉ có một bản mã nguồn.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bo-sinh-cau-hoi"
+dynamic = ["version"]
+description = "Sinh câu hỏi mức ghi nhớ từ tài liệu tiếng Việt và tiếng Anh, offline, theo luật"
+readme = { file = "DOC_TRUOC.txt", content-type = "text/plain" }
+requires-python = ">=3.11"
+dependencies = ["python-docx>=1.1", "python-pptx>=1.0", "pypdf>=5"]
+license-files = ["GIAY_PHEP/*"]
+
+[tool.setuptools]
+packages = ["bo_sinh_cau_hoi", "bo_sinh_cau_hoi.tham_khao", "bo_sinh_cau_hoi.cua_fish"]
+package-dir = { "bo_sinh_cau_hoi" = "." }
+
+[tool.setuptools.dynamic]
+version = { attr = "bo_sinh_cau_hoi.__version__" }
+
+[tool.setuptools.package-data]
+bo_sinh_cau_hoi = ["*.json", "*.txt", "GIAY_PHEP/*"]

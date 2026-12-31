@@ -1,0 +1,12 @@
+Những chỗ chưa chắc, phải xem lại trước khi đưa app cho người khác
+
+1. FocusDesk phát hành theo GPL 3 kèm mã nguồn (đã chọn ngày 26/12/2026). Mã nguồn phát kèm phải lấy bằng scripts/export-for-teacher.sh, không phải bằng cách mở kho git hiện tại.
+2. Bộ kiểm tra bộ sinh câu (tests/qgen/kiem_tra) có 39 trích đoạn giáo trình OpenStax theo CC BY-NC-SA 4.0, không hợp với GPL 3. Nó không nằm trong gói này và bị bỏ khỏi mã nguồn phát kèm, nhưng vẫn còn trong lịch sử của kho git: không được để kho đó công khai.
+3. thong_dung_en.json lấy từ wordfreq, CC BY-SA 4.0, giấy phép này chuyển sang GPL 3 được. Nguồn, giấy phép và phần đã thay đổi ghi ngay trong tệp. Tác giả viết rằng không muốn dữ liệu bị đổi sang dạng không có chỗ ghi nguồn, nên không được tách phần "zipf" ra khỏi phần "nguon".
+4. thong_dung.json đếm từ một kho bài Wikipedia tiếng Việt (CC BY-SA). Kho đó không ghi giấy phép riêng. Số đếm thường không được bảo hộ, nhưng chưa ai xác nhận.
+5. Qt, PySide6 và các thư viện hệ thống theo LGPL: người nhận phải thay được thư viện, và phải được chỉ chỗ lấy mã nguồn đúng bản. Trong gói chúng là tệp .so rời nên thay được. Lời mời lấy mã nguồn thì chưa viết.
+6. Qt WebEngine chứa Chromium và hàng trăm thành phần nhỏ, chặt nhất là LGPL 2.1. Bánh xe PySide6 không kèm toàn văn của chúng; danh sách nằm ở doc.qt.io/qt-6/qtwebengine-licensing.html. Phải lấy về trước khi phát hành.
+7. Các thư viện hệ thống lấy từ máy build (CachyOS/Arch). Sáu gói có nhãn gây hiểu nhầm đã được đọc lời ghi của tác giả (gmp, krb5, lame, libidn2, util-linux-libs, zstd) và đều hợp GPL 3. Các gói còn lại chỉ ghi theo nhãn của hệ điều hành, chưa đối chiếu với mã nguồn. Nhãn chưa đủ rõ: e2fsprogs (libcom_err) và libasyncns.
+8. Python đi kèm là bản dựng sẵn của uv. Vài thư viện C nằm hẳn trong libpython (OpenSSL, SQLite, zlib, libffi, ...) nên không hiện thành tệp riêng ở danh sách trên.
+9. Hình boss và bốn hình hiệu ứng (glow, impact, sand, slash) trong frontend/assets: tác giả app tự tạo bằng AI, chủ yếu là ChatGPT, có thể kèm công cụ AI của Google (trả lời ngày 26/12/2026).
+10. Bản Windows: danh sách .dll đã đối chiếu với gói dựng ngày 27/12/2026, không còn tệp nào không nhận ra. WebView2 SDK và WebBrowserInterop đã đọc từ nguồn. Universal C Runtime không còn phát kèm. Visual C++ Runtime là tệp của Microsoft đi kèm bản Python cho Windows, không có mã nguồn: GPL 3 có ngoại lệ cho thư viện hệ thống, nhưng chưa ai hiểu luật xác nhận ngoại lệ đó áp dụng khi phát kèm trong cùng gói.

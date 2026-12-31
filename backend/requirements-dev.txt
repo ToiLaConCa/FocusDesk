@@ -1,0 +1,14 @@
+-r requirements.txt
+-r requirements-ai.txt
+pytest
+python-docx
+python-pptx
+playwright
+# Gates and tooling (pinned so reviewers do not need uvx/network)
+ruff==0.17.8
+mypy==2.5.0
+bandit==1.9.4
+matplotlib==3.11.2
+platformdirs==4.16.0
+pyinstaller==6.22.3
+pywebview==6.2.1

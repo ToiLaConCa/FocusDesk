@@ -1,0 +1,1067 @@
+{
+  "description": "Shared concept ladder test vectors for backend/app/logic/ladder.py",
+  "default_config": {
+    "level_up_distinct_questions": 2,
+    "level_up_distinct_days": 2,
+    "level_down_consecutive_wrong": 2,
+    "leech_lapses": 6
+  },
+  "cases": [
+    {
+      "name": "hit_first_correct_sure_normal",
+      "initial": {
+        "level": 1,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e1",
+        "answered_at": "2026-12-01T09:00:00Z",
+        "local_date": "2026-12-01",
+        "session_id": 10,
+        "question_id": 101,
+        "question_level": 1,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "hit_with_null_confidence_and_null_speed_levels_up",
+      "initial": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e2",
+        "answered_at": "2026-12-02T09:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 11,
+        "question_id": 102,
+        "question_level": 1,
+        "result": "correct",
+        "confidence": null,
+        "speed_flag": null,
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "same_question_two_days_does_not_level_up",
+      "initial": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e3",
+        "answered_at": "2026-12-02T09:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 11,
+        "question_id": 101,
+        "question_level": 1,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"], [101, "2026-12-02"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "two_questions_same_day_does_not_level_up",
+      "initial": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e4",
+        "answered_at": "2026-12-01T15:00:00Z",
+        "local_date": "2026-12-01",
+        "session_id": 11,
+        "question_id": 102,
+        "question_level": 1,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"], [102, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "level_up_boundary_clears_hits_and_wrong_streak",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 9,
+        "lapses": 1,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e5",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 202,
+        "question_level": 2,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 3,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 1,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "level_4_cap_does_not_exceed_4",
+      "initial": {
+        "level": 4,
+        "hits": [[401, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e6",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 402,
+        "question_level": 4,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 4,
+        "hits": [[401, "2026-12-01"], [402, "2026-12-02"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "guess_correct_not_hit_but_resets_wrong_streak",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 9,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e7",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 202,
+        "question_level": 2,
+        "result": "correct",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "rushed_correct_not_hit_but_resets_wrong_streak",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 9,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e8",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 202,
+        "question_level": 2,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "rushed",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "slow_correct_not_hit_but_resets_wrong_streak",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 9,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e9",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 202,
+        "question_level": 2,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "slow",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "correct_different_question_level_ignored",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 9,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e10",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 105,
+        "question_level": 1,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 9,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "wrong_at_current_level_clears_hits_and_starts_wrong_streak",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e11",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 202,
+        "question_level": 2,
+        "result": "wrong",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "dont_know_at_current_level_behaves_like_wrong",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e12",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 202,
+        "question_level": 2,
+        "result": "dont_know",
+        "confidence": null,
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "wrong_same_session_does_not_increment_wrong_streak",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-02"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e13",
+        "answered_at": "2026-12-02T10:05:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 12,
+        "question_id": 203,
+        "question_level": 2,
+        "result": "wrong",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "wrong_second_session_drops_level_and_clears_state",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-02"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e14",
+        "answered_at": "2026-12-03T10:00:00Z",
+        "local_date": "2026-12-03",
+        "session_id": 13,
+        "question_id": 204,
+        "question_level": 2,
+        "result": "wrong",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 1,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "wrong_second_session_at_level_1_floor_stays_1",
+      "initial": {
+        "level": 1,
+        "hits": [],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e15",
+        "answered_at": "2026-12-03T10:00:00Z",
+        "local_date": "2026-12-03",
+        "session_id": 13,
+        "question_id": 104,
+        "question_level": 1,
+        "result": "wrong",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 1,
+        "hits": [],
+        "wrong_streak": 2,
+        "last_wrong_session": 13,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "wrong_at_other_level_not_mastered_leaves_state_unchanged",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e16",
+        "answered_at": "2026-12-03T10:00:00Z",
+        "local_date": "2026-12-03",
+        "session_id": 13,
+        "question_id": 105,
+        "question_level": 1,
+        "result": "wrong",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "lapse_at_level_2_increments_lapses_and_drops_level",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e17",
+        "answered_at": "2026-12-03T10:00:00Z",
+        "local_date": "2026-12-03",
+        "session_id": 13,
+        "question_id": 202,
+        "question_level": 2,
+        "result": "wrong",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": true
+      },
+      "expected": {
+        "level": 1,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 1,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "lapse_at_different_question_level_still_counts_and_drops",
+      "initial": {
+        "level": 3,
+        "hits": [[301, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e18",
+        "answered_at": "2026-12-03T10:00:00Z",
+        "local_date": "2026-12-03",
+        "session_id": 13,
+        "question_id": 105,
+        "question_level": 1,
+        "result": "dont_know",
+        "confidence": null,
+        "speed_flag": "normal",
+        "mastered": true
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 1,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "lapse_at_level_1_other_q_level_counts_lapses_without_drop_or_clearing_hits",
+      "initial": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e19",
+        "answered_at": "2026-12-03T10:00:00Z",
+        "local_date": "2026-12-03",
+        "session_id": 13,
+        "question_id": 205,
+        "question_level": 2,
+        "result": "wrong",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": true
+      },
+      "expected": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 1,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "becoming_leech_plus_lapse_plus_wrong_streak_drops_at_most_one_level",
+      "initial": {
+        "level": 3,
+        "hits": [[301, "2026-12-01"]],
+        "wrong_streak": 1,
+        "last_wrong_session": 12,
+        "lapses": 5,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e20",
+        "answered_at": "2026-12-05T10:00:00Z",
+        "local_date": "2026-12-05",
+        "session_id": 15,
+        "question_id": 302,
+        "question_level": 3,
+        "result": "wrong",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": true
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 6,
+        "is_leech": true
+      }
+    },
+    {
+      "name": "becoming_leech_at_level_1_clamps_to_1",
+      "initial": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 5,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e21",
+        "answered_at": "2026-12-05T10:00:00Z",
+        "local_date": "2026-12-05",
+        "session_id": 15,
+        "question_id": 102,
+        "question_level": 1,
+        "result": "wrong",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": true
+      },
+      "expected": {
+        "level": 1,
+        "hits": [],
+        "wrong_streak": 1,
+        "last_wrong_session": 15,
+        "lapses": 6,
+        "is_leech": true
+      }
+    },
+    {
+      "name": "leech_is_sticky_after_level_up",
+      "initial": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 6,
+        "is_leech": true
+      },
+      "event": {
+        "event_id": "e22",
+        "answered_at": "2026-12-06T10:00:00Z",
+        "local_date": "2026-12-06",
+        "session_id": 16,
+        "question_id": 102,
+        "question_level": 1,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 6,
+        "is_leech": true
+      }
+    },
+    {
+      "name": "already_leech_single_non_mastered_wrong_does_not_drop",
+      "initial": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 6,
+        "is_leech": true
+      },
+      "event": {
+        "event_id": "e23",
+        "answered_at": "2026-12-07T10:00:00Z",
+        "local_date": "2026-12-07",
+        "session_id": 17,
+        "question_id": 201,
+        "question_level": 2,
+        "result": "wrong",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 1,
+        "last_wrong_session": 17,
+        "lapses": 6,
+        "is_leech": true
+      }
+    },
+    {
+      "name": "already_leech_another_lapse_drops_by_lapse_rule",
+      "initial": {
+        "level": 3,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 6,
+        "is_leech": true
+      },
+      "event": {
+        "event_id": "e24",
+        "answered_at": "2026-12-07T10:00:00Z",
+        "local_date": "2026-12-07",
+        "session_id": 17,
+        "question_id": 301,
+        "question_level": 3,
+        "result": "wrong",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": true
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 7,
+        "is_leech": true
+      }
+    },
+    {
+      "name": "custom_config_level_up_requires_3",
+      "config": {
+        "level_up_distinct_questions": 3,
+        "level_up_distinct_days": 3
+      },
+      "initial": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e25",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 17,
+        "question_id": 102,
+        "question_level": 1,
+        "result": "correct",
+        "confidence": "sure",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 1,
+        "hits": [[101, "2026-12-01"], [102, "2026-12-02"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "custom_config_leech_at_2_drops_one_level",
+      "config": {
+        "leech_lapses": 2
+      },
+      "initial": {
+        "level": 3,
+        "hits": [[301, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 1,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e26",
+        "answered_at": "2026-12-02T10:00:00Z",
+        "local_date": "2026-12-02",
+        "session_id": 17,
+        "question_id": 105,
+        "question_level": 1,
+        "result": "dont_know",
+        "confidence": null,
+        "speed_flag": "normal",
+        "mastered": true
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 2,
+        "is_leech": true
+      }
+    },
+    {
+      "name": "wrong_with_null_session_id_counts_toward_wrong_streak",
+      "initial": {
+        "level": 2,
+        "hits": [[201, "2026-12-01"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      },
+      "event": {
+        "event_id": "e27",
+        "answered_at": "2026-12-07T10:00:00Z",
+        "local_date": "2026-12-07",
+        "session_id": null,
+        "question_id": 202,
+        "question_level": 2,
+        "result": "wrong",
+        "confidence": "guess",
+        "speed_flag": "normal",
+        "mastered": false
+      },
+      "expected": {
+        "level": 2,
+        "hits": [],
+        "wrong_streak": 1,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    }
+  ],
+  "sequence_cases": [
+    {
+      "name": "replay_out_of_order_and_duplicate_events",
+      "initial": null,
+      "events": [
+        {
+          "event_id": "seq-3",
+          "answered_at": "2026-12-03T09:00:00Z",
+          "local_date": "2026-12-03",
+          "session_id": 12,
+          "question_id": 103,
+          "question_level": 1,
+          "result": "correct",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "seq-2",
+          "answered_at": "2026-12-02T09:00:00Z",
+          "local_date": "2026-12-02",
+          "session_id": 11,
+          "question_id": 102,
+          "question_level": 1,
+          "result": "wrong",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "seq-1",
+          "answered_at": "2026-12-01T09:00:00Z",
+          "local_date": "2026-12-01",
+          "session_id": 10,
+          "question_id": 101,
+          "question_level": 1,
+          "result": "correct",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "seq-2",
+          "answered_at": "2026-12-02T09:00:00Z",
+          "local_date": "2026-12-02",
+          "session_id": 11,
+          "question_id": 102,
+          "question_level": 1,
+          "result": "wrong",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        }
+      ],
+      "expected": {
+        "level": 1,
+        "hits": [[103, "2026-12-03"]],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "replay_same_timestamp_tiebreak_by_event_id",
+      "initial": null,
+      "events": [
+        {
+          "event_id": "ev-b",
+          "answered_at": "2026-12-01T09:00:00Z",
+          "local_date": "2026-12-01",
+          "session_id": 10,
+          "question_id": 102,
+          "question_level": 1,
+          "result": "wrong",
+          "confidence": "guess",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "ev-a",
+          "answered_at": "2026-12-01T09:00:00Z",
+          "local_date": "2026-12-01",
+          "session_id": 10,
+          "question_id": 101,
+          "question_level": 1,
+          "result": "correct",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        }
+      ],
+      "expected": {
+        "level": 1,
+        "hits": [],
+        "wrong_streak": 1,
+        "last_wrong_session": 10,
+        "lapses": 0,
+        "is_leech": false
+      }
+    },
+    {
+      "name": "replay_full_lifecycle_climb_drop_reclimb_and_lapse",
+      "initial": null,
+      "events": [
+        {
+          "event_id": "lc-1",
+          "answered_at": "2026-12-01T08:00:00Z",
+          "local_date": "2026-12-01",
+          "session_id": 1,
+          "question_id": 1,
+          "question_level": 1,
+          "result": "correct",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "lc-2",
+          "answered_at": "2026-12-02T08:00:00Z",
+          "local_date": "2026-12-02",
+          "session_id": 2,
+          "question_id": 2,
+          "question_level": 1,
+          "result": "correct",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "lc-3",
+          "answered_at": "2026-12-03T08:00:00Z",
+          "local_date": "2026-12-03",
+          "session_id": 3,
+          "question_id": 3,
+          "question_level": 2,
+          "result": "wrong",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "lc-4",
+          "answered_at": "2026-12-03T08:05:00Z",
+          "local_date": "2026-12-03",
+          "session_id": 3,
+          "question_id": 4,
+          "question_level": 2,
+          "result": "wrong",
+          "confidence": "guess",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "lc-5",
+          "answered_at": "2026-12-04T08:00:00Z",
+          "local_date": "2026-12-04",
+          "session_id": 4,
+          "question_id": 3,
+          "question_level": 2,
+          "result": "dont_know",
+          "confidence": null,
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "lc-6",
+          "answered_at": "2026-12-05T08:00:00Z",
+          "local_date": "2026-12-05",
+          "session_id": 5,
+          "question_id": 1,
+          "question_level": 1,
+          "result": "correct",
+          "confidence": null,
+          "speed_flag": null,
+          "mastered": false
+        },
+        {
+          "event_id": "lc-7",
+          "answered_at": "2026-12-06T08:00:00Z",
+          "local_date": "2026-12-06",
+          "session_id": 6,
+          "question_id": 2,
+          "question_level": 1,
+          "result": "correct",
+          "confidence": "sure",
+          "speed_flag": "normal",
+          "mastered": false
+        },
+        {
+          "event_id": "lc-8",
+          "answered_at": "2026-12-07T08:00:00Z",
+          "local_date": "2026-12-07",
+          "session_id": 7,
+          "question_id": 5,
+          "question_level": 2,
+          "result": "wrong",
+          "confidence": "guess",
+          "speed_flag": "normal",
+          "mastered": true
+        }
+      ],
+      "expected": {
+        "level": 1,
+        "hits": [],
+        "wrong_streak": 0,
+        "last_wrong_session": null,
+        "lapses": 1,
+        "is_leech": false
+      }
+    }
+  ]
+}

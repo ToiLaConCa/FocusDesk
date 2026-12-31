@@ -1,0 +1,151 @@
+{
+  "system": {
+    "name": "FocusDesk Design System",
+    "theme": "Calm Morning Dark Mode (Soft Contrast)",
+    "fontFamily": "Be Vietnam Pro, sans-serif"
+  },
+  "colors": {
+    "base": {
+      "background": "#14161D",
+      "surfaceDark": "#1E222C",
+      "surfaceElevated": "#2A303D",
+      "border": "#3A4252"
+    },
+    "text": {
+      "primary": "#ECEEF3",
+      "secondary": "#A9B3C3",
+      "muted": {
+        "value": "#5A6475",
+        "usage": "disabled or decorative only; NEVER for readable text (3.1:1 on background)"
+      },
+      "onPrimaryAction": "#1A1208",
+      "secondaryOnElevated": "#A9B3C3"
+    },
+    "brand": {
+      "primaryAmber": "#FFA552",
+      "pressedAmber": "#D97706",
+      "disabled": "#2A303D"
+    },
+    "selected": {
+      "bg": "#3B4354",
+      "text": "#FFFFFF"
+    },
+    "answer": {
+      "correctBg": "#16362D",
+      "correct": "#6EE7B7",
+      "wrongBg": "#3B2025",
+      "wrong": "#FFA39B"
+    },
+    "status": {
+      "success": {
+        "solid": "#10B981",
+        "text": "#14161D",
+        "bgMuted": "rgba(16, 185, 129, 0.15)"
+      },
+      "danger": {
+        "solid": "#D92D20",
+        "text": "#FFFFFF",
+        "bgMuted": "rgba(217, 45, 32, 0.15)",
+        "textOnDark": "#FFA39B"
+      }
+    },
+    "gradients": {
+      "xpProgress": {
+        "start": "#FFA552",
+        "end": "#E05322",
+        "stops": [
+          "0% #FFA552",
+          "50% #F97316",
+          "100% #E05322"
+        ]
+      },
+      "cardFront": {
+        "start": "#1E222C",
+        "end": "#2A303D",
+        "glow": "rgba(255, 165, 82, 0.12)"
+      },
+      "cardTealBlur": {
+        "start": "#16362D",
+        "end": "#1E222C",
+        "glow": "rgba(110, 231, 183, 0.08)"
+      },
+      "streakFlame": {
+        "start": "#FFA552",
+        "end": "#EF4444"
+      }
+    }
+  },
+  "typography": {
+    "scale": {
+      "display": {
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "lineHeight": "40px",
+        "letterSpacing": "-0.02em"
+      },
+      "heading1": {
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px",
+        "letterSpacing": "-0.01em"
+      },
+      "heading2": {
+        "fontSize": "18px",
+        "fontWeight": "500",
+        "lineHeight": "26px",
+        "letterSpacing": "-0.005em"
+      },
+      "body": {
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "0"
+      },
+      "caption": {
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "18px",
+        "letterSpacing": "0.04em",
+        "textTransform": "uppercase"
+      }
+    }
+  },
+  "borderRadius": {
+    "none": "0px",
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "cardTall": "28px",
+    "pill": "9999px"
+  },
+  "spacing": {
+    "2xs": "4px",
+    "xs": "8px",
+    "sm": "12px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "32px",
+    "2xl": "40px",
+    "rowMinHeightQuiz": "56px",
+    "progressBarThickness": "14px"
+  },
+  "effects": {
+    "frostedGlass": {
+      "background": "rgba(255, 255, 255, 0.08)",
+      "backdropFilter": "blur(16px)",
+      "border": "1px solid rgba(255, 255, 255, 0.12)"
+    },
+    "shadow": {
+      "subtle": "0px 4px 20px rgba(0, 0, 0, 0.25)",
+      "glowAmber": "0px 0px 16px rgba(255, 165, 82, 0.35)"
+    }
+  },
+  "_fixes": [
+    "success.text #FFFFFF -> #111318 (7.3:1 on #10B981; white was 2.5:1)",
+    "danger.solid #F04438 -> #D92D20 (white text 4.8:1; was 3.8:1)",
+    "text.muted restricted to disabled/decorative (3.1:1)",
+    "ADDED by Leader (not in tokens-fixes.md): text.secondaryOnElevated #8F9BAB because #828E9E is 4.38:1 on surfaceElevated; status.danger.textOnDark #F97066 because #D92D20 as text on dark is only 3.85:1 (fill + white text is fine)",
+    "Theme A (Cam dịu): updated base/text/amber tokens, added selected and answer tokens, renamed cardAmberBlur -> cardFront (neutral surface -> elevated), cardTealBlur derived from #16362D"
+  ]
+}

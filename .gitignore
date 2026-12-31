@@ -1,0 +1,16 @@
+.env
+.data-dir
+data/
+.venv/
+__pycache__/
+*.pyc
+.shots/
+.pytest_cache/
+test-results/
+node_modules/
+.worktrees/
+
+sim_results/
+
+# written by tests/qgen/kiem_tra/cham.py
+cau_moi.csv
