@@ -4,7 +4,7 @@
 - Trang chính thức / Official page: https://github.com/ToiLaConCa/FocusDesk/blob/main/PRIVACY.md
 - Tác giả / Author: ToiLaConCa
 - Liên hệ / Contact: catran2007se@gmail.com
-- Phạm vi / Scope: bản cài đặt desktop cho Windows và Linux, chạy offline, tắt AI / the desktop app for Windows and Linux, offline, with AI turned off
+- Phạm vi / Scope: bản cài đặt desktop cho Windows (`.exe` và Microsoft Store) và Linux, chạy offline, tắt AI / the desktop app for Windows (`.exe` and Microsoft Store) and Linux, offline, with AI turned off
 
 [Tiếng Việt](#tiếng-việt) · [English](#english)
 
@@ -34,6 +34,11 @@ Các phần của ứng dụng trao đổi với nhau qua địa chỉ nội b�
 
 Ảnh, ghi chú và tâm trạng là tuỳ bạn nhập.
 
+**Bản Microsoft Store (khi được phát hành).** Bản này giữ dữ liệu trong thư mục riêng của gói:
+`%LOCALAPPDATA%\Packages\ToiLaConCa.FocusDesk-StudyFlashcards_9gda7decewmsy\LocalState`
+
+Nếu máy đang có dữ liệu của bản cài `.exe`, lần mở đầu tiên ứng dụng chép dữ liệu đó (kể cả mã PIN đã băm và tài liệu) sang thư mục trên, đúng một lần và ngay trong máy bạn. Nếu không chép được, ứng dụng báo cho bạn và giữ nguyên dữ liệu cũ. Tuỳ lỗi, ứng dụng có thể hỏi bạn có muốn mở với dữ liệu trống không. Từ đó hai bản tách rời nhau: xoá dữ liệu ở bản này **không** xoá dữ liệu ở bản kia.
+
 **Về mục Tâm trạng.** Đây là tính năng tuỳ chọn để bạn tự theo dõi cảm hứng học tập. Bạn có thể chọn một trong ba mức cho ngày hôm đó: Mệt mỏi, Bình thường, Hăng hái, và đổi lại trong ngày. Cơ sở dữ liệu trên máy giữ một mức cho mỗi ngày (lần chọn mới nhất) kèm thời điểm ghi. Ứng dụng dùng mức này để quyết định số câu của bài học hôm đó. Bản sao tạm của bài học trong cửa sổ ứng dụng cũng có thể chứa mức đã dùng cho bài đó, kể cả mức bạn đã đổi (xem dòng IndexedDB, localStorage ở bảng trên).
 - Bạn có thể bỏ qua bằng nút **Vào luôn** hoặc **Để sau, vào học**. Khi đó cơ sở dữ liệu không ghi tâm trạng nào cho ngày đó, và bài học dùng số câu của mức Bình thường.
 - FocusDesk không phải ứng dụng y tế. Mục này không nhằm thu thập dữ liệu sức khoẻ, không dùng để chẩn đoán hay theo dõi bệnh.
@@ -49,7 +54,7 @@ Các phần của ứng dụng trao đổi với nhau qua địa chỉ nội b�
 ### 4. Bên thứ ba
 FocusDesk không bán, không chia sẻ dữ liệu của bạn, và tác giả không có bản sao dữ liệu nào để chia sẻ.
 
-**Microsoft Edge WebView2 (chỉ trên Windows).** FocusDesk hiển thị giao diện qua WebView2, một thành phần do Microsoft cung cấp và cập nhật. Việc WebView2 xử lý dữ liệu, nếu có, theo [Tuyên bố về quyền riêng tư của Microsoft](https://privacy.microsoft.com/privacystatement), nằm ngoài kiểm soát của FocusDesk. Nếu máy chưa có WebView2, việc cài thành phần này có thể cần kết nối tới Microsoft.
+**Microsoft Edge WebView2 (chỉ trên Windows).** FocusDesk hiển thị giao diện qua WebView2, một thành phần do Microsoft cung cấp và cập nhật. Việc WebView2 xử lý dữ liệu, nếu có, theo [Tuyên bố về quyền riêng tư của Microsoft](https://privacy.microsoft.com/privacystatement), nằm ngoài kiểm soát của FocusDesk. Nếu máy chưa có WebView2, việc cài thành phần này có thể cần kết nối tới Microsoft. Bản Microsoft Store không tự cài: ứng dụng hỏi bạn trước khi mở trang tải của Microsoft trong trình duyệt.
 
 Nếu bạn tải ứng dụng từ một cửa hàng hay trang web, nơi đó có chính sách riêng. Khi bạn tự gửi email cho tác giả, tác giả nhận được địa chỉ email và nội dung bạn gửi, và chỉ dùng để trả lời, hỗ trợ.
 
@@ -82,6 +87,8 @@ Khi ứng dụng đóng, nó xoá cơ sở dữ liệu, tài liệu đã thêm, 
 **Xoá bằng tay** (bộ cài thông thường và bản Linux, ví dụ khi đã gỡ ứng dụng): đóng FocusDesk rồi xoá thư mục dữ liệu:
 - Windows: `%LOCALAPPDATA%\FocusDesk`
 - Linux: `~/.local/share/FocusDesk-Thu`
+
+Nếu bạn từng dùng cả bản `.exe` lẫn bản Microsoft Store, hãy xoá ở từng bản: gỡ bản Store không xoá thư mục `%LOCALAPPDATA%\FocusDesk` của bản `.exe`.
 
 Thao tác này không hoàn tác được. Tác giả không giữ dữ liệu của bạn nên không thể xoá hay khôi phục hộ.
 
@@ -117,6 +124,11 @@ The parts of the app talk to each other over the local address `127.0.0.1`, whic
 
 Photo, notes and mood are yours to enter or leave out.
 
+**Microsoft Store version (once released).** It keeps its data in the private folder of its package:
+`%LOCALAPPDATA%\Packages\ToiLaConCa.FocusDesk-StudyFlashcards_9gda7decewmsy\LocalState`
+
+If the computer has data from the regular `.exe` version, the first start copies that data (including the hashed PIN and your documents) to this folder, once and inside your computer only. If the copy fails, the app tells you and leaves the old data as it was. Depending on the error, the app may ask whether to open with empty data. From then on the two versions are separate: deleting data in one does **not** delete it in the other.
+
 **About Mood (Tâm trạng).** This is an optional feature for following your own motivation to study. You may pick one of three levels for the day: tired (Mệt mỏi), normal (Bình thường) or eager (Hăng hái), and change it during the day. The database on your computer keeps one level for each day (your latest choice) and the time it was recorded. The app uses it to decide how many questions that day's lesson has. Temporary copies of lessons inside the app window may also contain the level used for that lesson, including one you have since changed (see the IndexedDB, localStorage row in the table above).
 - You can skip it with **Vào luôn** (Go straight in) or **Để sau, vào học** (Later, start the lesson). The database then records no mood for that day, and the lesson has the number of questions of the normal level.
 - FocusDesk is not a medical app. This feature is not meant to collect health data and is not used to diagnose or monitor any condition.
@@ -132,7 +144,7 @@ Photo, notes and mood are yours to enter or leave out.
 ### 4. Third parties
 FocusDesk does not sell or share your data, and the author holds no copy of it to share.
 
-**Microsoft Edge WebView2 (Windows only).** FocusDesk shows its interface through WebView2, a component supplied and updated by Microsoft. Any data processing by WebView2 is governed by the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement) and is outside the control of FocusDesk. If WebView2 is missing, installing it may require a connection to Microsoft.
+**Microsoft Edge WebView2 (Windows only).** FocusDesk shows its interface through WebView2, a component supplied and updated by Microsoft. Any data processing by WebView2 is governed by the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement) and is outside the control of FocusDesk. If WebView2 is missing, installing it may require a connection to Microsoft. The Microsoft Store version does not install it by itself: the app asks you before it opens Microsoft's download page in your browser.
 
 A store or website from which you download the app has its own policy. If you email the author, the author receives your email address and message, and uses them only to reply and give support.
 
@@ -165,6 +177,8 @@ As the app closes, it deletes the database, the documents you added, the photo, 
 **To delete by hand** (regular installer and Linux version, for example after uninstalling): close FocusDesk and delete the data folder:
 - Windows: `%LOCALAPPDATA%\FocusDesk`
 - Linux: `~/.local/share/FocusDesk-Thu`
+
+If you have used both the `.exe` and the Microsoft Store version, delete the data in each: uninstalling the Store version does not delete the folder `%LOCALAPPDATA%\FocusDesk` of the `.exe` version.
 
 This cannot be undone. The author does not hold your data and cannot delete or restore it for you.
 

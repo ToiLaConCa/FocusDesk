@@ -18,10 +18,10 @@ def test_about_is_a_drawer_of_the_corner(size, tmp_path):
         expect(sheet).to_contain_text("chỉ lưu trên máy này")
         expect(sheet.locator("#them code")).to_have_text(str(tmp_path / "<b>du-lieu"))
         assert sheet.locator("b").count() == 0
-        expect(sheet.locator("#them summary")).to_have_text(["Chính sách quyền riêng tư, toàn văn", "Giấy phép của FocusDesk", "Nguồn dữ liệu từ", "Viet74K-GPL2"])
+        expect(sheet.locator("#them summary")).to_have_text(["Chính sách quyền riêng tư, toàn văn", "Giấy phép của FocusDesk", "Ghi nhận bản quyền (NOTICE)", "Nguồn dữ liệu từ", "Viet74K-GPL2"])
         expect(sheet).to_contain_text("GPL-3.0")
         expect(sheet).to_contain_text("Copyright (C) 2026 ToiLaConCa")
-        for nth, text in enumerate(("không yêu cầu email hay mật khẩu", "GNU GENERAL PUBLIC LICENSE", "Hồ Ngọc Đức")):
+        for nth, text in enumerate(("không yêu cầu email hay mật khẩu", "GNU GENERAL PUBLIC LICENSE", "OpenSSL 4.0.3", "Hồ Ngọc Đức")):
             sheet.locator("#them summary").nth(nth).click()
             expect(sheet.locator("#them pre").nth(nth)).to_contain_text(text)
         assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth")

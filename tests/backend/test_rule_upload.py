@@ -121,7 +121,7 @@ def test_a_document_without_questions_is_a_finished_job_with_its_message(client)
     assert (job["status"], job["result"]["questions_count"], job["result"]["message"]) == ("ready", 0, SCAN)
 
 
-def test_a_locked_pdf_fails_with_the_sentence_of_the_generator(client):
+def test_a_pdf_that_needs_a_password_says_so(client):
     import pypdf
 
     writer = pypdf.PdfWriter()
@@ -131,7 +131,7 @@ def test_a_locked_pdf_fails_with_the_sentence_of_the_generator(client):
     writer.write(out)
     job = _upload(client, _subject(client), "khoa.pdf", out.getvalue())
     assert job["status"] == "failed"
-    assert job["error"]["detail"] == "PDF này có mật khẩu. Hãy bỏ mật khẩu rồi thêm lại."
+    assert job["error"]["code"] == "PDF_PASSWORD" and "mật khẩu" in job["error"]["detail"]
     assert _questions(_subject(client, "Trống")) == []
 
 

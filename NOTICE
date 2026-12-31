@@ -16,9 +16,23 @@ Third-party components keep their own copyright and licences:
 - libraries in the packaged app: packaging/app/giay_phep/, and the full list in
   the About page of the app
 
-backend/qgen/thong_dung.json holds word and phrase counts, no article text. They
-were counted from 6,626 articles of the Vietnamese Wikipedia, collected in
-https://github.com/undertheseanlp/corpus.viwiki (last changed in May 2017), by
-the contributors of https://vi.wikipedia.org. The text of Wikipedia was then
-under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) and is now
-under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+backend/qgen/thong_dung.json: for each word or phrase, the number of articles
+that contain it. It was counted from 6,626 articles of the Vietnamese Wikipedia,
+written by its contributors (https://vi.wikipedia.org; every article has its list
+of authors under "Lịch sử") and collected by
+https://github.com/undertheseanlp/corpus.viwiki, last changed in May 2017. That
+collection states no licence of its own. No article text is kept: only the words,
+split with the Viet74K word list, and their counts.
+We regard these counts as facts about the articles. If any part of them is
+protected all the same, it is adapted from text under CC BY-SA 3.0
+(https://creativecommons.org/licenses/by-sa/3.0/). Section 4(b) of that licence
+lets an adaptation be shared under a later version, so we share it under
+CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), which Creative
+Commons lists as one-way compatible with GPL-3.0. Within FocusDesk it is used
+under GPL-3.0.
+
+cryptography 50.0.2 (Apache-2.0 OR BSD-3-Clause, the Python Cryptographic
+Authority and contributors) reads PDF files encrypted with AES. Its binary
+contains OpenSSL 4.0.3 (Apache-2.0, The OpenSSL Project Authors). Both licences
+allow use in a GPL-3.0 program. Full texts: TOAN_VAN.txt in the packaged app and
+packaging/app/giay_phep/OpenSSL-LICENSE.txt in the source.

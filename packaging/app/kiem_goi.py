@@ -8,7 +8,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-AI = ("openai", "anthropic", "ollama", "httpx", "keyring", "cryptography", "google.generativeai", "google.genai", "google_genai", "google_generativeai",
+AI = ("openai", "anthropic", "ollama", "httpx", "keyring", "google.generativeai", "google.genai", "google_genai", "google_generativeai",
       "backend.app.ai_service", "backend.app.ai_guard", "backend.app.ai_config", "backend.app.api_ai")
 THU = ("pytest", "_pytest", "tests", "playwright")
 TEP_CAM = (
@@ -47,8 +47,9 @@ def cach_viet(nha: str) -> set[bytes]:
 
 
 DUONG_DAN = cach_viet(str(Path.home()))
-# Tệp nguyên bản trên PyPI, tác giả của nó cũng build trên GitHub nên mang sẵn C:\\Users\\runneradmin. Chỉ miễn đúng tệp này.
-TEP_PYPI = {"238fe0ce24300b3aea17265ff65d2d83373a7bc2837f722d7d3ec66659b9b8f7"}  # pydantic_core 2.27.1, cp313 win_amd64
+# Tệp nguyên bản trên PyPI, tác giả của nó cũng build trên GitHub nên mang sẵn C:\\Users\\runneradmin. Chỉ miễn đúng những tệp này.
+TEP_PYPI = {"238fe0ce24300b3aea17265ff65d2d83373a7bc2837f722d7d3ec66659b9b8f7",  # pydantic_core 2.27.1, cp313 win_amd64
+            "1d4332a447cab13dec8e3a533ad579e0e562b79e40822c931f33769758fc7156"}  # cryptography 50.0.2, _rust.pyd, cp311-abi3 win_amd64
 KHOA = re.compile(rb"AIza[0-9A-Za-z_-]{35}|sk-(?:proj-|ant-[a-z0-9]+-)?[A-Za-z0-9_]{32,}|gh[pousr]_[A-Za-z0-9]{36}")
 
 
@@ -94,15 +95,20 @@ def tim_loi(tep: list[str], mo_dun: list[str]) -> list[str]:
     loi += [f"{'thư viện AI' if _thuoc(m, AI) else 'test'} (trong tệp chạy): {m}" for m in mo_dun if _thuoc(m, AI + THU)]
     if not any("/GIAY_PHEP/" in t.replace("\\", "/") for t in tep):
         loi.append("thiếu thư mục GIAY_PHEP của dữ liệu từ")
-    for ten in ("LICENSE", "PRIVACY.md"):
+    for ten in ("LICENSE", "NOTICE", "PRIVACY.md"):
         if not any(t.replace("\\", "/") in (ten, f"_internal/{ten}") for t in tep):
             loi.append(f"thiếu {ten} của FocusDesk")
+    if not any(t.replace("\\", "/").endswith("/GIAY_PHEP/NGUON.txt") for t in tep):
+        loi.append("thiếu GIAY_PHEP/NGUON.txt của dữ liệu từ")
+    for ten in ("THU_VIEN.txt", "TOAN_VAN.txt"):
+        if not any(t.replace("\\", "/").endswith(f"/GIAY_PHEP/{ten}") for t in tep):
+            loi.append(f"thiếu {ten} trong GIAY_PHEP: chạy giay_phep.py")
+    if not any(re.search(r"/cryptography/hazmat/bindings/_rust(?:\.[^/]+)?\.(?:so|pyd)$", t.replace("\\", "/")) for t in tep):
+        loi.append("thiếu phần nhị phân _rust của cryptography")
     if not any(t.replace("\\", "/").endswith("/frontend/index.html") for t in tep):
         loi.append("thiếu giao diện frontend/")
     if any(re.search(r"\.so($|\.)", t) for t in tep):
         loi += [f"thiếu phần cửa sổ: {c}" for c in CUA_SO if not any(c in t for t in tep)]
-        if not any(t.endswith("/GIAY_PHEP/THU_VIEN.txt") for t in tep):
-            loi.append("thiếu danh sách giấy phép của thư viện: chạy giay_phep.py")
     return loi
 
 

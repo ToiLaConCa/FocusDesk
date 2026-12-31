@@ -3,6 +3,7 @@
 Hai lượt, mỗi lượt một tiến trình: lượt 1 tạo tên, môn, tài liệu, trả lời, ghi chú, đặt PIN; lượt 2 mở lại, mở khoá, xem còn đủ không, xuất và nhập bản sao lưu.
 Sai ở bước nào thì `Sai` mang tên bước đó.
 """
+import base64
 import hashlib
 import io
 import json
@@ -85,6 +86,17 @@ def _pdf() -> bytes:
     return ra + b"xref\n0 6\n0000000000 65535 f \n" + bang + b"trailer<</Size 6/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % len(ra)
 
 
+# Tạo từ _pdf() bằng pypdf với AES-256, user_password="", khoá quyền in/sao chép/sửa (P=0).
+_PDF_AES_B64 = (
+    "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PAovUHJvZHVjZXIgPGMxZWNlOWQzNjk5MDQ3YjI2ZTAwNTk1NTQ4MzY2NGQ4MTIzYWQ0MjVjODRmMTE5M2ZkOTVjY2I4ZjM1YzViNGQ+Cj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovQ291bnQgMQovS2lkcyBbIDQgMCBSIF0KPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDIgMCBSCi9PdXRsaW5lcyA3IDAgUgo+PgplbmRvYmoKNCAwIG9iago8PAovVHlwZSAvUGFnZQovTWVkaWFCb3ggWyAwIDAgNjAwIDgwMCBdCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDw8Ci9Gb250IDw8Ci9GMSA2IDAgUgo+Pgo+PgovUGFyZW50IDIgMCBSCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggNDQ4Cj4+CnN0cmVhbQqlbLxBMSOSMzUyZRLJJmvNEVosHocJk31lmFMI/FQK4Zvbj2zqwwguXICWIFMzhZyn5/ch1VaCwAjokKdN7a/guTg7Wrx/vf0DexyxLuxoxVF4KbldhNa6uDowzNlUEH5E+8A2YyU2T+cUKvqZsPAnXDqABANeEjtGbmOS9KJi0d3DNn5Ngub5EmgGx2LogkL+r1pu0p1aV9rAVwnPlwukOVk9ckb9cYxaZophsfyTRgNx2aR5DXFyIkQg4M73WxQFiA+G9fTD5SFC5dTr08xYNwH3qCM1s6B+sdNF9FiiEw19yA1xOrytQoXMtehUMzLm8vzq6sJYHRyOMVd1Di2F2kXRkhhNMWW30LP6GgESufwzhTyWexIdfYCxChIP0DmydqKBwJ/rSjgmrOQf4oPCZunVYSIkohbbo1DdjnVgksPBcKtmxYLkueLyTOmHqceIZewkF7u8Dq7/WNN0IeCyt5jhy9ksiEMRLmJ+kNE4TT0TeatXxbbxXOI2p8d8ETJQEF7cT86tUizruoxsdxrb7z4FM7s+sSlZO5rr8RkzCbUzrajOql4h3W0LoFIQjAVZlS98SZdvM/sjewEH6y7+CmVuZHN0cmVhbQplbmRvYmoKNiAwIG9iago8PAovVHlwZSAvRm9udAovU3VidHlwZSAvVHlwZTEKL0Jhc2VGb250IC9IZWx2ZXRpY2EKPj4KZW5kb2JqCjcgMCBvYmoKPDwKPj4KZW5kb2JqCjggMCBvYmoKPDwKL1YgNQovUiA2Ci9MZW5ndGggMjU2Ci9QIDAKL0ZpbHRlciAvU3RhbmRhcmQKL08gPDViMzc0YTIwNGQxNGExYTY2ZmM1ZjFiMjBkYzU4MDVhM2MxMzAzMzJhMzcxMjE0MzM0M2MzNGQxYWZhOGFjOGU0MDdmYmQxOTJiZmQ2Y2Q3N2VmYTVlMDIzNTIzZTQxYz4KL1UgPGFhMDA3ZTI0YTgxYWU5NTZhNWNmYTc2MzA4ZDBiNmYyYzFhYzlkNjg2YzdiM2UyOTdhNzJkNDcwN2YyZTFkZDBmMmY1YTc1MTU5NzIwYTc3Y2Y3OTY2MDVlOWE3YWFiMT4KL0NGIDw8Ci9TdGRDRiA8PAovQXV0aEV2ZW50IC9Eb2NPcGVuCi9DRk0gL0FFU1YzCi9MZW5ndGggMzIKPj4KPj4KL1N0bUYgL1N0ZENGCi9TdHJGIC9TdGRDRgovT0UgPDg5MzZjOTAxN2QwYWRmYWY4YWI4MWI3NDE5ZGRkNjExNTdjZGEwMTQ3ZDM2YzI3YmFiN2NlMjQ4ZTkwOWFjNWI+Ci9VRSA8NzM1OGU0ZmQ5YWRkOTBmOGM0NGY1ODU2OWI5OThmMDk4Y2M3MWZkMzk3OGNiNmJjOWEyMzk3MWU1YWIzYzZiND4KL1Blcm1zIDxjMWNiN2MyYzZiNjc3NDEzZWZjZmFiNWUxYjlmYzcyOD4KPj4KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMTEzIDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIzNyAwMDAwMCBuIAowMDAwMDAwMzY1IDAwMDAwIG4gCjAwMDAwMDA4NjQgMDAwMDAgbiAKMDAwMDAwMDkzNCAwMDAwMCBuIAowMDAwMDAwOTU1IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgOQovUm9vdCAzIDAgUgovSW5mbyAxIDAgUgovSUQgWyA8MzUzNzMzMzEzODMzMzIzMjY0MzA2NjM4MzkzOTM2NjI2NDMyMzgzMTM2NjUzMDMyMzA2NTMwNjU2NTM2MzczMj4gPDM1MzczMzMxMzgzMzMyMzI2NDMwNjYzODM5MzkzNjYyNjQzMjM4MzEzNjY1MzAzMjMwNjUzMDY1NjUzNjM3MzI+IF0KL0VuY3J5cHQgOCAwIFIKPj4Kc3RhcnR4cmVmCjE1MDEKJSVFT0YK"
+)
+
+
+def _pdf_aes() -> bytes:
+    """Bản PDF mã hoá AES-256 mở không cần mật khẩu (chỉ khoá in/sao chép/sửa)."""
+    return base64.b64decode(_PDF_AES_B64)
+
+
 class Goi:
     def __init__(self, cong: int, khoa: str):
         self.goc, self.khoa = f"http://127.0.0.1:{cong}", khoa
@@ -157,11 +169,11 @@ def luot_1(goi) -> dict:
     mon = goi("POST", "/api/subjects", {"name": "Tự kiểm tra"})["id"]
 
     so = {}
-    for ten, du_lieu in (("bai.txt", "\n\n".join(BAI).encode()), ("bai.docx", _docx()), ("bai.pptx", _pptx()), ("bai.pdf", _pdf())):
+    for ten, du_lieu in (("bai.txt", "\n\n".join(BAI).encode()), ("bai.docx", _docx()), ("bai.pptx", _pptx()), ("bai.pdf", _pdf()), ("bai_aes.pdf", _pdf_aes())):
         viec = _cho_xong(goi, goi.tai_len(mon, ten, du_lieu), ten)
         _dung(viec["status"] == "ready", f"{ten} không đọc được: {viec['error']}")
         so[ten] = viec["result"]["questions_count"]
-    _dung(so["bai.txt"] > 0 and so["bai.docx"] > 0, f"không có câu hỏi: {so}")
+    _dung(so["bai.txt"] > 0 and so["bai.docx"] > 0 and so["bai_aes.pdf"] > 0, f"không có câu hỏi: {so}")
     hong = _cho_xong(goi, goi.tai_len(mon, "hong.pdf", b"%PDF-1.4 hong"), "hong.pdf")
     _dung(hong["status"] == "failed" and hong["error"]["detail"], "file hỏng mà không báo lỗi")
 

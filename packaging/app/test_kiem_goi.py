@@ -11,9 +11,12 @@ import giay_phep
 import kiem_goi
 import pytest
 
-SACH = ["FocusDesk.exe", "_internal/LICENSE", "_internal/PRIVACY.md", "_internal/base_library.zip", "_internal/backend/qgen/Viet74K.txt", "_internal/backend/qgen/GIAY_PHEP/NGUON.txt",
-        "_internal/docx/templates/default.docx", "_internal/frontend/index.html", "_internal/frontend/js/views/quiz.js", "_internal/docutils/data/x.txt",
-        "_internal/certifi/cacert.pem"]
+SACH = ["FocusDesk.exe", "_internal/LICENSE", "_internal/NOTICE", "_internal/PRIVACY.md", "_internal/base_library.zip",
+        "_internal/backend/qgen/Viet74K.txt", "_internal/backend/qgen/GIAY_PHEP/NGUON.txt",
+        "_internal/backend/qgen/GIAY_PHEP/THU_VIEN.txt", "_internal/backend/qgen/GIAY_PHEP/TOAN_VAN.txt",
+        "_internal/cryptography/hazmat/bindings/_rust.pyd",
+        "_internal/docx/templates/default.docx", "_internal/frontend/index.html", "_internal/frontend/js/views/quiz.js",
+        "_internal/docutils/data/x.txt", "_internal/certifi/cacert.pem"]
 
 
 def test_a_clean_package_passes():
@@ -25,14 +28,14 @@ def test_a_clean_package_passes():
     "_internal/.git/HEAD", "_internal/tests/qgen/kiem_tra/cham.py", "_internal/kiem_tra/cau_da_cham.csv", "_internal/x/test_sync.py", "_internal/conftest.py",
     "_internal/server.key", "_internal/.data-dir", "_internal/openai/__init__.py", "_internal/keyring-25.7.0.dist-info/METADATA",
     "_internal/Anthropic/x.pyd", "_internal/.worktrees/a.txt", "_internal\\data\\MoodLearn.DB",
-    "_internal/data/uploads/a.pdf", "_internal/cryptography/__init__.py", "_internal/frontend/js/views/chatbot.js", "_internal/frontend/js/app.js.map",
+    "_internal/data/uploads/a.pdf", "_internal/frontend/js/views/chatbot.js", "_internal/frontend/js/app.js.map",
 ])
 def test_every_forbidden_file_is_named(tep):
     loi = kiem_goi.tim_loi([*SACH, tep], [])
     assert len(loi) == 1 and tep.replace("\\", "/") in loi[0]
 
 
-@pytest.mark.parametrize("mo_dun", ["openai", "openai.types", "google.genai.client", "google.generativeai", "anthropic", "ollama", "httpx", "keyring.backends", "cryptography.fernet",
+@pytest.mark.parametrize("mo_dun", ["openai", "openai.types", "google.genai.client", "google.generativeai", "anthropic", "ollama", "httpx", "keyring.backends",
                                     "pytest", "_pytest.main", "tests.backend.conftest", "backend.app.ai_service"])
 def test_every_forbidden_module_inside_the_exe_is_named(mo_dun):
     loi = kiem_goi.tim_loi(SACH, ["fastapi", mo_dun])
@@ -46,13 +49,13 @@ CUA_SO = ["_internal/PySide6/QtWebEngineCore.abi3.so", "_internal/PySide6/Qt/lib
 
 
 def test_the_qt_window_of_linux_is_not_a_fault():
-    assert kiem_goi.tim_loi([*SACH, PHEP, *CUA_SO], ["PySide6.QtWebEngineCore", "webview.platforms.qt"]) == []
+    assert kiem_goi.tim_loi([*SACH, *CUA_SO], ["PySide6.QtWebEngineCore", "webview.platforms.qt", "cryptography.hazmat.bindings._rust"]) == []
 
 
 @pytest.mark.parametrize("thieu", CUA_SO)
 def test_a_linux_package_without_its_window_is_a_fault(thieu):
     """The self-test opens no window, so a package without the web part of Qt would pass everything else."""
-    loi = kiem_goi.tim_loi([*SACH, PHEP, "_internal/libz.so.1", *(t for t in CUA_SO if t != thieu)], [])
+    loi = kiem_goi.tim_loi([*SACH, "_internal/libz.so.1", *(t for t in CUA_SO if t != thieu)], [])
     assert len(loi) == 1 and "cửa sổ" in loi[0]
 
 
@@ -61,7 +64,7 @@ def test_a_linux_package_without_its_window_is_a_fault(thieu):
                                  "_internal/PySide6/Qt/lib/libQt63DCore.so.6"])
 def test_a_part_of_qt_the_window_does_not_need_is_named(tep):
     """Some of them are GPL only, which PySide6 was chosen to stay clear of."""
-    loi = kiem_goi.tim_loi([*SACH, PHEP, *CUA_SO, tep], [])
+    loi = kiem_goi.tim_loi([*SACH, *CUA_SO, tep], [])
     assert len(loi) == 1 and tep in loi[0]
 
 
@@ -69,9 +72,19 @@ def test_licences_must_be_there():
     assert any("GIAY_PHEP" in x for x in kiem_goi.tim_loi([x for x in SACH if "GIAY_PHEP" not in x], []))
 
 
-def test_a_linux_package_must_list_the_licences_of_its_libraries():
-    loi = kiem_goi.tim_loi([*SACH, *CUA_SO], [])
-    assert len(loi) == 1 and "giay_phep.py" in loi[0]
+@pytest.mark.parametrize("ten", ["NGUON.txt", "THU_VIEN.txt", "TOAN_VAN.txt"])
+def test_every_system_requires_the_licence_files(ten):
+    loi = kiem_goi.tim_loi([x for x in SACH if not x.endswith(f"/GIAY_PHEP/{ten}")], [])
+    assert len(loi) == 1 and ten in loi[0]
+
+
+def test_cryptography_rust_binary_must_be_shipped():
+    loi = kiem_goi.tim_loi([x for x in SACH if "_rust" not in x], [])
+    assert len(loi) == 1 and "_rust" in loi[0]
+    for khac in ("_rust_old.pyd", "_rust_old.abi3.so"):
+        assert any("_rust" in x for x in kiem_goi.tim_loi([x.replace("_rust.pyd", khac) for x in SACH], []))
+    linux = ["_internal/cryptography/hazmat/bindings/_rust.abi3.so" if "_rust" in x else x for x in SACH]
+    assert kiem_goi.tim_loi([*linux, *CUA_SO], ["cryptography"]) == []
 
 
 def test_the_licence_list_names_what_is_in_the_package_and_nothing_else(tmp_path, monkeypatch):
@@ -125,7 +138,7 @@ def test_the_zip_for_windows_holds_only_the_app(tmp_path):
     z = zipfile.ZipFile(gom_de_chep.gom(tmp_path / "x.zip"))
     ten = z.namelist()
     assert {"packaging/app/build_windows.ps1", "packaging/app/khoi_dong.py", "packaging/app/HUONG_DAN.md", "backend/qgen/sinh_cau_hoi.py", "backend/app/main.py", "frontend/index.html", "backend/qgen/GIAY_PHEP/NGUON.txt"} <= set(ten)
-    assert all(t in ("LICENSE", "PRIVACY.md") or t.startswith(("packaging/app/", "backend/", "frontend/")) for t in ten) and {"LICENSE", "PRIVACY.md"} <= set(ten)
+    assert all(t in ("LICENSE", "NOTICE", "PRIVACY.md") or t.startswith(("packaging/app/", "backend/", "frontend/")) for t in ten) and {"LICENSE", "NOTICE", "PRIVACY.md"} <= set(ten)
     assert not [t for t in ten if "/ra/" in t or ".venv" in t or "__pycache__" in t or t.endswith((".db", ".env"))]
 
 
@@ -177,7 +190,7 @@ def test_the_zip_for_windows_takes_only_files_of_the_repo(tmp_path, monkeypatch)
 
 
 def test_pyqt_in_the_package_is_named():
-    loi = kiem_goi.tim_loi([*SACH, PHEP, *CUA_SO, "_internal/PyQt6/QtCore.abi3.so"], [])
+    loi = kiem_goi.tim_loi([*SACH, *CUA_SO, "_internal/PyQt6/QtCore.abi3.so"], [])
     assert any("PyQt" in x for x in loi)
 
 
@@ -219,10 +232,61 @@ def test_the_text_of_the_webview2_licence_is_shipped():
     assert "Copyright (C) Microsoft Corporation" in chu and "Redistributions in binary form" in chu
 
 
-@pytest.mark.parametrize("ten", ["LICENSE", "PRIVACY.md"])
+@pytest.mark.parametrize("ten", ["LICENSE", "NOTICE", "PRIVACY.md"])
 def test_the_legal_texts_must_be_in_the_package(ten):
     assert kiem_goi.tim_loi([t for t in SACH if t != f"_internal/{ten}"], []) == [f"thiếu {ten} của FocusDesk"]
-    assert any("tài liệu" in x for x in kiem_goi.tim_loi([*SACH, "_internal/x/PRIVACY.md"], []))
+    if ten == "PRIVACY.md":
+        assert any("tài liệu" in x for x in kiem_goi.tim_loi([*SACH, "_internal/x/PRIVACY.md"], []))
+
+
+def test_cryptography_pinned_and_unblocked_in_package_config():
+    day = Path(kiem_goi.__file__).parent
+    goc = day.parents[1]
+    assert "cryptography==50.0.2" in (day / "requirements-build.txt").read_text(encoding="utf-8").splitlines()
+    assert "cryptography==50.0.2" in (goc / "backend/requirements.txt").read_text(encoding="utf-8").splitlines()
+    assert "cryptography" not in (goc / "backend/requirements-ai.txt").read_text(encoding="utf-8")
+    spec = (day / "focusdesk.spec").read_text(encoding="utf-8")
+    assert '"cryptography"' not in spec and '"NOTICE"' in spec
+
+
+def test_giay_phep_checks_openssl_sbom_and_writes_full_text(tmp_path, monkeypatch):
+    import json
+    from importlib import metadata
+
+    assert giay_phep.NAM_SAN["cryptography"] == "OpenSSL 4.0.3: Apache-2.0"
+
+    goi = tmp_path / "FocusDesk"
+    (goi / "_internal/backend/qgen/GIAY_PHEP").mkdir(parents=True)
+    monkeypatch.setattr(giay_phep, "mo_dun_trong_exe", lambda _: (["cryptography"], []))
+    monkeypatch.setattr(giay_phep, "thu_vien_he_thong", lambda _: {})
+    monkeypatch.setattr(giay_phep, "thu_vien_windows", lambda _: {})
+    monkeypatch.setattr(giay_phep, "thu_vien_kem", lambda _: {})
+
+    giay_phep.main(goi)
+    thu_vien = (goi / "_internal/backend/qgen/GIAY_PHEP/THU_VIEN.txt").read_text(encoding="utf-8")
+    toan_van = (goi / "_internal/backend/qgen/GIAY_PHEP/TOAN_VAN.txt").read_text(encoding="utf-8")
+    assert "OpenSSL 4.0.3: Apache-2.0" in thu_vien
+    assert "Apache License" in toan_van and "Version 2.0, January 2004" in toan_van
+
+    sbom_dir = tmp_path / "fake.dist-info/sboms"
+    sbom_dir.mkdir(parents=True)
+    (sbom_dir / "sbom.json").write_text(json.dumps({"components": [{"name": "openssl", "version": "9.9.9"}]}), encoding="utf-8")
+
+    class FakeDist:
+        version = "50.0.2"
+        metadata = Message()
+        files = [Path("fake.dist-info/sboms/sbom.json")]
+
+        def __init__(self):
+            self.metadata["Name"] = "cryptography"
+            self.metadata["License-Expression"] = "Apache-2.0 OR BSD-3-Clause"
+
+        def locate_file(self, p):
+            return tmp_path / p
+
+    monkeypatch.setattr(giay_phep, "thu_vien_python", lambda *_: [FakeDist()])
+    with pytest.raises(RuntimeError, match="4.0.3"):
+        giay_phep.main(goi)
 
 
 def test_a_blank_the_reader_would_see_stops_the_release(tmp_path):

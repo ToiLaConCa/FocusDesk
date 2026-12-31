@@ -4,20 +4,19 @@
   python khoi_dong.py --self-test   không mở cửa sổ; học thử một buổi trên dữ liệu tạm rồi thoát mã 0 nếu đạt (dùng sau mỗi lần build)
   python khoi_dong.py --dat-lai-pin   quên cả PIN lẫn mã khôi phục: bỏ PIN, dữ liệu học giữ nguyên
 """
-import argparse, concurrent.futures, json, logging, multiprocessing, os, secrets, socket, subprocess, sys, tempfile, threading, time, urllib.request
+import argparse, concurrent.futures, json, logging, multiprocessing, os, secrets, socket, subprocess, sys, tempfile, threading, time, urllib.request, webbrowser
 from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import parse_qs
+
+import goi_store
 
 TEN = "FocusDesk-Thu" if sys.platform == "linux" else "FocusDesk"      # tên thư mục dữ liệu. Linux giữ tên của bản thử, vì dữ liệu đang học nằm ở đó
 CHO_TAT = 5                    # giây: chờ yêu cầu đang dở khi đóng cửa sổ. Việc tạo câu chưa xong thì lần mở sau làm tiếp
 
 def thu_muc_du_lieu() -> Path:
     """Dữ liệu người học nằm trong thư mục riêng của người dùng, KHÔNG nằm trong thư mục cài đặt."""
-    from platformdirs import user_data_dir
-    d = Path(os.environ.get("FOCUSDESK_DATA") or user_data_dir(TEN, appauthor=False))
-    d.mkdir(parents=True, exist_ok=True)
-    return d
+    return goi_store.thu_muc_du_lieu(TEN)
 
 def cho_phep_tieng() -> None:
     """Nhân trình duyệt chặn mọi tiếng cho tới lần bấm đầu tiên. Đặt trước khi cửa sổ được tạo."""
@@ -29,6 +28,8 @@ def nap_app(d: Path):
     """App thật ở chế độ máy tính (CONTRACT C31). Biến môi trường phải đặt trước lần import backend đầu tiên."""
     os.environ.update(FOCUSDESK_DESKTOP="1", AI_ENABLED="0", AI_PROVIDER="offline", DATA_DIR=str(d), QT_API="pyside6")
     os.environ.pop("BACKUP_DIR", None)
+    if goi_store.ten_goi(): os.environ["FOCUSDESK_STORE"] = "1"
+    else: os.environ.pop("FOCUSDESK_STORE", None)
     if not getattr(sys, "frozen", False): sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from backend.app.main import app
     return app
@@ -118,10 +119,10 @@ def tu_kiem_tra() -> int:
 
 def dat_lai_pin(d: Path) -> int:
     """PIN chỉ khoá app, không mã hoá dữ liệu, nên bỏ file PIN đi là đủ. Lần mở sau app hỏi đặt PIN mới."""
-    khoa_tep = khoa_mot_ban(d / "dang_chay.lock")
-    if khoa_tep is None: bao_loi("FocusDesk đang mở. Hãy đóng app rồi chạy lại lệnh này."); return 3
     tep = d / "accounts" / "user-0" / "pin.json"
     if not tep.exists(): bao_loi(f"Không có mã PIN nào ở {d}."); return 1
+    khoa_tep = khoa_mot_ban(d / "dang_chay.lock")
+    if khoa_tep is None: bao_loi("FocusDesk đang mở. Hãy đóng app rồi chạy lại lệnh này."); return 3
     tep.unlink(); khoa_tep.close()
     bao_loi("Đã bỏ mã PIN. Dữ liệu học giữ nguyên. Mở FocusDesk để đặt mã PIN mới."); return 0
 
@@ -174,8 +175,16 @@ def main():
     if a.self_test: return tu_kiem_tra()
     if a.dat_lai_pin: return dat_lai_pin(thu_muc_du_lieu())
     if not a.luot and thieu_webview2():
+        if goi_store.ten_goi():
+            if goi_store.hoi_co_khong("Máy này thiếu Microsoft Edge WebView2 Runtime, phần FocusDesk cần để hiện cửa sổ. Mở trang tải của Microsoft?", TEN):
+                webbrowser.open("https://developer.microsoft.com/microsoft-edge/webview2/")
+            return 2
         bao_loi("Máy này thiếu Microsoft Edge WebView2 Runtime. Hãy chạy lại bộ cài FocusDesk khi có mạng, hoặc tải WebView2 từ trang của Microsoft."); return 2
-    d = thu_muc_du_lieu(); (d / "logs").mkdir(exist_ok=True)
+    d = thu_muc_du_lieu()
+    if not a.luot and goi_store.ten_goi() and not os.environ.get("FOCUSDESK_DATA"):
+        if (ma := goi_store.chep_mot_lan(goi_store.thu_muc_cu(TEN), d, bao=bao_loi)): return ma
+        d.mkdir(parents=True, exist_ok=True)
+    (d / "logs").mkdir(exist_ok=True)
     logging.basicConfig(filename=d / "logs" / "focusdesk.log", level=logging.INFO, encoding="utf-8", format="%(asctime)s %(levelname)s %(message)s")
     khoa_tep = khoa_mot_ban(d / "dang_chay.lock")
     if khoa_tep is None:                                             # đã mở rồi: nhờ bản kia hiện cửa sổ lên

@@ -61,8 +61,8 @@ def test_about_tells_the_folder_and_every_licence(home):
         assert (status, about["name"], about["data_dir"]) == (200, "FocusDesk", str(home))
         assert re.fullmatch(r"\d+\.\d+\.\d+", about["version"])
         folder = ROOT_DIR / "backend/qgen/GIAY_PHEP"
-        assert [each["name"] for each in about["licences"]][:2] == ["LICENSE", "NGUON"]
-        assert {each["name"]: each["text"] for each in about["licences"]} == {p.stem: p.read_text(encoding="utf-8") for p in [ROOT_DIR / "LICENSE", *folder.iterdir()]}
+        assert [each["name"] for each in about["licences"]][:3] == ["LICENSE", "NOTICE", "NGUON"]
+        assert {each["name"]: each["text"] for each in about["licences"]} == {p.stem: p.read_text(encoding="utf-8") for p in [ROOT_DIR / "LICENSE", ROOT_DIR / "NOTICE", *folder.iterdir()]}
         assert about["licences"][0]["text"].lstrip().startswith("GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007")
         assert "Copyright (C) 2026 ToiLaConCa" in (ROOT_DIR / "NOTICE").read_text(encoding="utf-8")
     with _server(home, desktop=False) as call:
@@ -153,3 +153,13 @@ def test_an_answer_is_stored_before_the_reply_and_counts_once(home):
     with _server(home) as call:
         assert call("POST", "/api/sync/push", {"device_id": "a", "events": [event]})[1]["duplicate"] == [event["event_id"]]
         assert call("GET", "/api/bootstrap")[1]["studied_today_count"] == 1
+
+
+def test_store_reset_command(home, monkeypatch):
+    monkeypatch.delenv("FOCUSDESK_STORE", raising=False)
+    with _server(home) as call:
+        assert call("GET", "/api/desktop")[1]["reset_command"] != "focusdesk.exe --dat-lai-pin"
+    monkeypatch.setenv("FOCUSDESK_STORE", "1")
+    with _server(home) as call:
+        assert call("GET", "/api/desktop")[1]["reset_command"] == "focusdesk.exe --dat-lai-pin"
+        assert '"reset_command": "focusdesk.exe --dat-lai-pin"' in call("GET", "/")[1].decode()

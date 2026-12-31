@@ -14,4 +14,9 @@ thong_dung_en.json: độ thông dụng của từ tiếng Anh, trích từ word
   wordfreq có dùng SUBTLEX của Marc Brysbaert và cộng sự (dữ liệu ai cũng dùng được miễn phí), OpenSubtitles (opensubtitles.org),
   Google Books Ngrams (books.google.com/ngrams), Wikipedia, Leeds Internet Corpus và ParaCrawl.
 
-thong_dung.json: số bài chứa mỗi từ, đếm từ 6626 bài Wikipedia tiếng Việt, github.com/undertheseanlp/corpus.viwiki.
+thong_dung.json: với mỗi từ hoặc cụm từ, số bài có chứa nó, đếm từ 6626 bài Wikipedia tiếng Việt (vi.wikipedia.org).
+  Tác giả: những người đóng góp cho Wikipedia tiếng Việt; danh sách nằm ở mục "Lịch sử" của từng bài.
+  Lấy qua kho github.com/undertheseanlp/corpus.viwiki, cập nhật lần cuối 05/2017. Kho này không ghi giấy phép riêng.
+  Đã thay đổi: tách từ bằng Viet74K, chỉ giữ từ và số đếm, không giữ nội dung bài viết.
+  Số đếm là dữ kiện về các bài viết. Nếu có phần nào vẫn được bảo hộ thì phần đó phỏng theo nội dung CC BY-SA 3.0; điều 4(b) của
+  giấy phép ấy cho chia sẻ bản phỏng theo ở phiên bản sau, nên FocusDesk dùng CC BY-SA 4.0, giấy phép chuyển một chiều sang GPL 3 được.

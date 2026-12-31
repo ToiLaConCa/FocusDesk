@@ -28,9 +28,9 @@ Hai giới hạn nên biết trước: app không có OCR nên không đọc đ�
 
 ## Cài đặt
 
-**Chưa có bộ cài phát hành chính thức.** Bộ cài Windows sẽ có ở trang [Releases](https://github.com/ToiLaConCa/FocusDesk/releases) khi bản 1.0.0 hoàn tất. Hiện tại bạn có thể tự build trên Linux hoặc [chạy từ mã nguồn](#chạy-từ-mã-nguồn).
+**Windows 10/11 (64-bit).** Tải `FocusDesk-Setup-1.0.0.exe` ở trang [Releases](https://github.com/ToiLaConCa/FocusDesk/releases/latest) rồi mở để cài, không cần quyền quản trị. Bộ cài chưa có chữ ký số nên Windows có thể hiện cảnh báo SmartScreen; hãy đối chiếu mã SHA-256 với tệp `SHA256.txt` cùng trang trước khi chọn "Vẫn chạy" (Run anyway). App cần Microsoft Edge WebView2 Runtime; máy nào chưa có thì bộ cài tải từ Microsoft.
 
-**Linux (64-bit).** Script dưới đây build rồi cài vào `~/.local/opt/FocusDesk-Thu`, không cần `sudo`. Cần Python 3.13 (hoặc `uv`) và khoảng 15 GB đĩa trống lúc build.
+**Linux (64-bit).** Chưa có bộ cài sẵn. Script dưới đây build rồi cài vào `~/.local/opt/FocusDesk-Thu`, không cần `sudo`. Cần Python 3.13 (hoặc `uv`) và khoảng 15 GB đĩa trống lúc build.
 
 ```bash
 git clone https://github.com/ToiLaConCa/FocusDesk.git
@@ -70,7 +70,7 @@ tài liệu → tách văn bản → chia phần → tạo câu hỏi → bài h
 | `backend/qgen/` | Bộ sinh câu hỏi theo luật và dữ liệu từ |
 | `backend/sim/` | SM-2 và mô phỏng so sánh các cách xếp lịch ôn |
 | `frontend/` | Giao diện bằng JavaScript và CSS thuần, không cần bước build |
-| `packaging/app/` | Đóng gói bằng PyInstaller và Inno Setup |
+| `packaging/app/` | Đóng gói bằng PyInstaller, Inno Setup và MSIX |
 | `tests/` | Test backend, bộ sinh câu hỏi và giao diện |
 
 Cửa sổ dùng pywebview: Qt WebEngine trên Linux, WebView2 trên Windows. API được mô tả trong [docs/CONTRACT.md](docs/CONTRACT.md).

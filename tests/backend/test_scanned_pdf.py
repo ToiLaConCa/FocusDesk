@@ -494,3 +494,15 @@ vm.runInNewContext(snippet + "; globalThis.__out = {{ OLD_AI_ERRORS, jobErrorTex
     assert res["apiMsg"] == EXPECTED_DETAIL
     assert res["jobMsg"] == EXPECTED_DETAIL
     assert "scan" not in res["emptyText"].lower() and "ocr" not in res["emptyText"].lower()
+
+
+def test_scanned_pdf_encrypted_with_empty_password_still_refused_as_scanned():
+    writer = PdfWriter()
+    writer.append(io.BytesIO(_build_pdf([{"text": "", "image": True}])))
+    writer.encrypt(user_password="", owner_password="owner", permissions_flag=0, algorithm="AES-256")
+    out = io.BytesIO()
+    writer.write(out)
+    with pytest.raises(ParserError) as err:
+        parse_pdf(out.getvalue())
+    assert err.value.code == "SCANNED_PDF"
+    assert err.value.detail == EXPECTED_DETAIL

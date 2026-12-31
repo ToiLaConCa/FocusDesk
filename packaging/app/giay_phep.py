@@ -4,6 +4,8 @@
 
 Danh sách lấy từ chính gói vừa build, không gõ tay: thư viện Python theo mô-đun trong tệp chạy, thư viện hệ thống theo tệp .so.
 """
+import json
+import re
 import subprocess
 import sys
 from importlib import metadata
@@ -37,7 +39,21 @@ NAM_SAN = {
     "pillow": "raqm: MIT; FriBiDi: LGPL-2.1-or-later; zlib-ng: Zlib; SBOM còn ghi libimagequant: GPL-3.0-or-later, không thấy tệp riêng",
     "lxml": "libxml2, libxslt, libexslt: MIT; zlib: Zlib; libiconv: LGPL-2.1",
     "argon2-cffi-bindings": "Argon2: CC0-1.0 OR Apache-2.0",
+    "cryptography": "OpenSSL 4.0.3: Apache-2.0",
 }
+
+
+def _kiem_tra_openssl(d: metadata.Distribution) -> None:
+    """Báo lỗi ngay nếu OpenSSL trong wheel cryptography vừa cài khác với số phiên bản ghi ở NAM_SAN."""
+    match = re.search(r"OpenSSL\s+([^\s:]+)", NAM_SAN["cryptography"])
+    ban_ghi = match.group(1) if match else ""
+    sbom = next((f for f in d.files or [] if str(f).replace("\\", "/").endswith("/sboms/sbom.json")), None)
+    if sbom is None:
+        raise RuntimeError(f"Thiếu sboms/sbom.json trong cryptography {d.version}, không đối chiếu được OpenSSL {ban_ghi}.")
+    du_lieu = json.loads(Path(d.locate_file(sbom)).read_text(encoding="utf-8"))
+    ban_thuc = next((c.get("version") for c in du_lieu.get("components", []) if str(c.get("name", "")).lower() == "openssl"), None)
+    if ban_thuc != ban_ghi:
+        raise RuntimeError(f"OpenSSL trong cryptography {d.version} là {ban_thuc!r}, khác với {ban_ghi!r} ghi trong NAM_SAN.")
 
 
 # Thư viện Python không ghi giấy phép trong phần mô tả. Đã đọc tệp LICENSE trong gói của nó.
@@ -144,6 +160,8 @@ def main(goi: Path) -> int:
         if not van[f"{ten} {d.version}"] and phep != QT:
             dong[-1] += " (thư viện không kèm toàn văn)"
         if ten.lower() in NAM_SAN:
+            if ten.lower() == "cryptography":
+                _kiem_tra_openssl(d)
             dong.append(f"  nằm sẵn trong {ten}: {NAM_SAN[ten.lower()]}")
     van[f"Python {sys.version.split()[0]}"] = giay_phep_cua_python()
     dong += [f"Python {sys.version.split()[0]}: PSF-2.0", "  nằm sẵn trong Python: OpenSSL 3.5: Apache-2.0; SQLite: phạm vi công cộng; libedit: BSD-3-Clause; zlib: Zlib; libffi: MIT; ...",
@@ -167,6 +185,7 @@ def main(goi: Path) -> int:
     for ten, tep in (("Playpen Sans", "OFL-playpensans.txt"), ("Potta One", "OFL-pottaone.txt")):
         van[ten] = (DAY.parents[1] / "frontend" / "fonts" / "boss" / tep).read_text(encoding="utf-8")
     van["Be Vietnam Pro"] = (DAY / "giay_phep" / "BeVietnamPro-OFL.txt").read_text(encoding="utf-8")
+    van["OpenSSL (trong cryptography)"] = (DAY / "giay_phep" / "OpenSSL-LICENSE.txt").read_text(encoding="utf-8")
     if any((goi / "_internal").rglob("*WebView2*.dll")):
         van["Microsoft WebView2 SDK"] = (DAY / "giay_phep" / "WebView2-SDK.txt").read_text(encoding="utf-8")
     if (p := DAY.parents[1] / "LICENSE").is_file():

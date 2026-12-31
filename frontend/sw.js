@@ -1,4 +1,4 @@
-const CACHE_NAME = "focusdeck-v102";
+const CACHE_NAME = "focusdeck-v103";
 const ASSETS = [
   "/",
   "/css/style.css",

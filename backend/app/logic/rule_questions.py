@@ -8,11 +8,12 @@ from pathlib import Path
 from typing import Any
 
 import pypdf
+from pypdf.errors import FileNotDecryptedError
 
 from backend.qgen import KhongDocDuoc, doc_file, sinh_tai_lieu
 from backend.qgen.sinh_cau_hoi import bo_dau_trang, dat_tieu_de, noi_dong, trang_pdf
 
-from ..parser import ParserError, reject_if_scanned_pdf, validate_zip_structure
+from ..parser import PDF_PASSWORD_DETAIL, ParserError, reject_if_scanned_pdf, validate_zip_structure
 from .doc_parts import LONG_WORDS, Part, divide
 from .textclean import derive_chapter_from_filename
 
@@ -46,6 +47,8 @@ def read_document(path: Path, content: bytes, ext: str) -> DocumentText:
 def _read_pdf(path: Path, content: bytes) -> DocumentText:
     try:
         raw = trang_pdf(content)
+    except FileNotDecryptedError as error:
+        raise ParserError(code="PDF_PASSWORD", detail=PDF_PASSWORD_DETAIL, status_code=400) from error
     except Exception:
         doc_file(path)  # Fails for the same reason, with the sentence for the student.
         raise

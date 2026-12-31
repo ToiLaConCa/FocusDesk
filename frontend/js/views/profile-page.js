@@ -8,7 +8,7 @@
 
   const MOODS = ["tired", "normal", "hyped"];
   const BOOKS = 5; // as many as stand beside the flame: those studied last
-  const LICENCES = { LICENSE: "Giấy phép của FocusDesk", NGUON: "Nguồn dữ liệu từ", THU_VIEN: "Thư viện trong app", TOAN_VAN: "Toàn văn giấy phép" };
+  const LICENCES = { LICENSE: "Giấy phép của FocusDesk", NOTICE: "Ghi nhận bản quyền (NOTICE)", NGUON: "Nguồn dữ liệu từ", THU_VIEN: "Thư viện trong app", TOAN_VAN: "Toàn văn giấy phép" };
   const FAILED = "Chưa lưu được. Hãy thử lại.";
   let room = null;
   let building = false;

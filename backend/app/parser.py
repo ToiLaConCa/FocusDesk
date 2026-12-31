@@ -15,6 +15,7 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 from pptx import Presentation
 from pypdf import PdfReader
+from pypdf.errors import FileNotDecryptedError
 
 from backend.qgen.khung_chu import mo_khung, smartart
 from backend.qgen.sinh_cau_hoi import bo_dau_trang, cac_hinh, dat_tieu_de, noi_dong, sinh_tai_lieu
@@ -266,6 +267,9 @@ PDF_TOO_LITTLE_DETAIL = (
     "PDF này có quá ít chữ để tạo câu hỏi (hoặc tệp là ảnh chụp/scan chưa đọc được ở chế độ offline). "
     "Hãy bổ sung nội dung có chữ rồi nạp lại."
 )
+PDF_PASSWORD_DETAIL = (
+    "PDF này cần mật khẩu để mở. Hãy mở bằng mật khẩu, lưu hoặc in ra một bản PDF không có mật khẩu rồi nạp lại."
+)
 _MAX_XOBJECT_DEPTH = 8
 MIN_PAGE_LETTERS = 40  # one page of real text is enough to read the file
 MIN_PDF_WORDS = 40  # with this many words the file is always read; under it the generator is asked
@@ -370,6 +374,12 @@ def parse_pdf(file_bytes: bytes) -> tuple[str, list[str]]:
         return full_text, []
     except ParserError:
         raise
+    except FileNotDecryptedError:
+        raise ParserError(
+            code="PDF_PASSWORD",
+            detail=PDF_PASSWORD_DETAIL,
+            status_code=400,
+        )
     except Exception as e:
         raise ParserError(
             code="PARSE_FAILED",

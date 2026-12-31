@@ -205,6 +205,13 @@ def test_parse_pdf_scanned_image_refused():
     assert exc_info.value.status_code == 400
 
 
+def test_parse_pdf_corrupted_keeps_parse_failed():
+    with pytest.raises(ParserError) as exc_info:
+        parse_pdf(b"%PDF-1.5 corrupted incomplete stream without trailer or catalog")
+    assert exc_info.value.code == "PARSE_FAILED"
+    assert exc_info.value.status_code == 400
+
+
 # ---------------------------------------------------------
 # Integration Tests with Client
 # ---------------------------------------------------------

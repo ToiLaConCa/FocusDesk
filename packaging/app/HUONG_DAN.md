@@ -50,3 +50,14 @@ Chạy `ra\FocusDesk-Setup-0.1.0.exe`. Windows có thể hiện "Windows protect
 2. Danh sách ở mục 4: dòng nào không đạt thì kèm ảnh màn hình.
 3. Nếu app không mở: tệp `%LOCALAPPDATA%\FocusDesk\logs\focusdesk.log`.
 4. Nếu lệnh ở mục 3 dừng giữa chừng: ảnh cả cửa sổ PowerShell.
+
+## 6. Đóng gói MSIX cho Microsoft Store
+Sau khi chạy xong `build_windows.ps1` (đã có `ra\dist\FocusDesk`) và máy có Windows 10/11 SDK (`makepri`, `makeappx`, `signtool`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File msix\build_msix.ps1 -Test
+```
+
+- Lệnh trên tạo `ra\FocusDesk-1.0.0.0-x64.msix` (bản chưa ký để nộp Microsoft Store), `ra\FocusDesk-1.0.0.0-x64-test.msix` (bản ký thử 2 ngày) và `ra\FocusDesk-1.0.0.0-x64-test.cer` (khoá riêng trong user store được tự xoá cuối lệnh).
+- Bỏ `-Test` nếu chỉ cần tạo gói `.msix` chưa ký cho Store.
+- Để cài thử trên máy: mở tệp `.cer` -> **Install Certificate** -> **Local Machine** -> **Trusted People**, rồi mở `FocusDesk-1.0.0.0-x64-test.msix` để cài và thử xong gỡ qua **Settings > Apps**.

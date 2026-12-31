@@ -9,13 +9,58 @@ import os
 import shutil
 import sqlite3
 from contextlib import closing
-from pathlib import Path
+from pathlib import Path, PurePath
+from urllib.parse import quote
 
 ACCOUNT = "user-0"
 DB_NAME = "moodlearn.db"
+NEWEST_DB = 21
+NEWER_DB_MSG = "Dữ liệu này của một bản FocusDesk mới hơn. Hãy cập nhật app. Dữ liệu không đổi."
+HELD_DB_MSG = "Dữ liệu FocusDesk đang bị chương trình khác giữ. Hãy đóng chương trình đó rồi mở lại FocusDesk."
+READ_ONLY_MSG = "Dữ liệu FocusDesk đang ở chế độ chỉ đọc nên chưa mở được. Hãy bỏ dấu chỉ đọc (Read-only) của thư mục dữ liệu rồi mở lại. Dữ liệu không đổi."
+WAIT = 5.0  # seconds for a database that another program holds
 NO_PASSWORD = "desktop"  # The password hash of the one user: no password matches it.
 ERASE = "xoa.json"
 OLD_FILES = (DB_NAME, f"{DB_NAME}-wal", f"{DB_NAME}-shm", "uploads", "backups", ".secret")
+
+
+class NewerDatabaseError(RuntimeError):
+    """Database schema version exceeds what this app knows."""
+
+
+def check_not_newer(database: Path, max_version: int) -> None:
+    """Refuses a database of a newer app and leaves its bytes, and those of its -wal, as they are.
+
+    One that cannot be read now is refused too: unchecked, the next step would write to it. A damaged one goes on as before."""
+    if not database.is_file():
+        return
+    address = _address(database.resolve())
+    try:
+        try:
+            version = _version(address + "?mode=ro")
+        except sqlite3.OperationalError as err:
+            if err.sqlite_errorcode != sqlite3.SQLITE_READONLY_ROLLBACK:
+                raise
+            version = _version(address + "?mode=rw")  # A change that was cut off: SQLite takes it back first, as at every start.
+    except sqlite3.OperationalError as err:
+        read_only = err.sqlite_errorcode & 0xFF == sqlite3.SQLITE_READONLY or not os.access(database, os.W_OK)
+        raise RuntimeError(READ_ONLY_MSG if read_only else HELD_DB_MSG) from err
+    except sqlite3.DatabaseError:
+        return
+    if version > max_version:
+        raise NewerDatabaseError(NEWER_DB_MSG)
+
+
+def _address(path: PurePath) -> str:
+    text = path.as_posix()
+    return "file://" + ("" if text.startswith("/") else "/") + quote(text)  # A network folder keeps its two slashes.
+
+
+def _version(address: str) -> int:
+    with closing(sqlite3.connect(address, uri=True, timeout=WAIT)) as conn:
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'schema_version'").fetchone():
+            return 0
+        return int(conn.execute("SELECT MAX(version) FROM schema_version").fetchone()[0] or 0)
 
 
 def account_dir(root: Path) -> Path:
@@ -28,9 +73,11 @@ def pin_file(root: Path) -> Path:
 
 def prepare(root: Path) -> Path:
     """Brings the folder into the layout of today and returns the folder of the account."""
+    account = account_dir(root)
+    for db_path in (account / "data" / DB_NAME, account / "nhap" / DB_NAME, root / DB_NAME):
+        check_not_newer(db_path, NEWEST_DB)
     os.umask(0o077)
     root.mkdir(parents=True, exist_ok=True)
-    account = account_dir(root)
     try:
         finish_erase(root)
     except OSError as err:

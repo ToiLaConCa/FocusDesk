@@ -9,7 +9,7 @@ REQUIREMENTS_PATH = ROOT / "backend" / "requirements.txt"
 REQUIREMENTS_AI_PATH = ROOT / "backend" / "requirements-ai.txt"
 REQUIREMENTS_DEV_PATH = ROOT / "backend" / "requirements-dev.txt"
 AI_ONLY_FILES = {"ai_config.py", "ai_guard.py", "ai_service.py", "api_ai.py"}
-AI_ONLY_PACKAGES = {"httpx", "keyring", "cryptography"}
+AI_ONLY_PACKAGES = {"httpx", "keyring"}
 
 IMPORT_TO_PACKAGE: dict[str, str] = {
     "argon2": "argon2-cffi",

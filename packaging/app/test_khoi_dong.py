@@ -169,10 +169,15 @@ def test_a_close_that_comes_before_the_window_still_closes_it(tmp_path):
 
 
 def test_the_sample_files_are_what_they_say(tmp_path):
+    import io
+    from pypdf import PdfReader
     from backend.qgen import doc_file
-    for name, data in (("a.docx", tu_kiem_tra._docx()), ("a.pptx", tu_kiem_tra._pptx()), ("a.pdf", tu_kiem_tra._pdf())):
+    for name, data in (("a.docx", tu_kiem_tra._docx()), ("a.pptx", tu_kiem_tra._pptx()), ("a.pdf", tu_kiem_tra._pdf()), ("a_aes.pdf", tu_kiem_tra._pdf_aes())):
         (tmp_path / name).write_bytes(data)
         assert "Mitosis" in doc_file(tmp_path / name) or "Hàng đợi" in doc_file(tmp_path / name)
+    reader = PdfReader(io.BytesIO(tu_kiem_tra._pdf_aes()))
+    assert reader.is_encrypted and reader.trailer["/Encrypt"]["/V"] == 5
+    assert "PdfWriter" not in (DAY / "tu_kiem_tra.py").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("name", ["webview.settings[\"ALLOW_DOWNLOADS\"] = True", "private_mode=True"])
@@ -238,6 +243,77 @@ def test_the_data_folder_keeps_its_name_on_each_system(may, ten):
     """Renaming it would open the app without the subjects already studied."""
     ma = f"import sys; sys.platform = {may!r}; import re; print(eval(re.search(r'^TEN = (.*?) +#', open({str(DAY / 'khoi_dong.py')!r}, encoding='utf-8').read(), re.M)[1]))"
     assert subprocess.run([sys.executable, "-c", ma], capture_output=True, text=True, check=True).stdout.strip() == ten
+
+
+def test_store_package_copies_once_sets_env_and_prompts_for_webview2(monkeypatch, tmp_path):
+    import webbrowser
+    import goi_store
+
+    cu = tmp_path / "cu"
+    local = tmp_path / "Local"
+    monkeypatch.setenv("LOCALAPPDATA", str(local))
+    monkeypatch.delenv("FOCUSDESK_DATA", raising=False)
+    monkeypatch.setattr(goi_store, "ten_goi", lambda: "FocusDesk.Store_abc")
+    monkeypatch.setattr(goi_store, "thu_muc_cu", lambda ten=None: cu)
+
+    # 1. Missing WebView2 in a package: Yes/No + open browser + exit 2
+    opened, asked = [], []
+    monkeypatch.setattr(khoi_dong, "thieu_webview2", lambda: True)
+    monkeypatch.setattr(goi_store, "hoi_co_khong", lambda q, *a: (asked.append(q), True)[1])
+    monkeypatch.setattr(webbrowser, "open", lambda url: opened.append(url))
+    monkeypatch.setattr(sys, "argv", ["khoi_dong.py"])
+    assert khoi_dong.main() == 2
+    assert asked == ["Máy này thiếu Microsoft Edge WebView2 Runtime, phần FocusDesk cần để hiện cửa sổ. Mở trang tải của Microsoft?"]
+    assert opened == ["https://developer.microsoft.com/microsoft-edge/webview2/"]
+
+    opened.clear()
+    monkeypatch.setattr(goi_store, "hoi_co_khong", lambda q, *a: False)
+    assert khoi_dong.main() == 2
+    assert opened == []
+
+    # Outside a package: .exe keeps its old error text
+    shown = []
+    monkeypatch.setattr(goi_store, "ten_goi", lambda: None)
+    monkeypatch.setattr(khoi_dong, "bao_loi", shown.append)
+    assert khoi_dong.main() == 2
+    assert len(shown) == 1 and "chạy lại bộ cài FocusDesk" in shown[0]
+
+    # 2. In a package: chep_mot_lan runs before nap_app, and nap_app sets FOCUSDESK_STORE=1
+    from backend.app import database
+    (cu / "accounts" / "user-0" / "data").mkdir(parents=True, exist_ok=True)
+    database.init_db(cu / "accounts" / "user-0" / "data" / "moodlearn.db")
+    monkeypatch.setattr(goi_store, "ten_goi", lambda: "FocusDesk.Store_abc")
+    monkeypatch.setattr(khoi_dong, "thieu_webview2", lambda: False)
+    order = []
+    real_chep = goi_store.chep_mot_lan
+    monkeypatch.setattr(goi_store, "chep_mot_lan", lambda *a, **k: (order.append("chep"), real_chep(*a, **k))[1])
+    monkeypatch.setattr(khoi_dong, "nap_app", lambda d: (order.append(("nap", os.environ.get("FOCUSDESK_STORE"))), None)[1])
+    monkeypatch.setattr(khoi_dong, "chay_server", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("stop")))
+    assert khoi_dong.main() == 1
+    assert order == ["chep", ("nap", None)] and (local / "Packages/FocusDesk.Store_abc/LocalState/da-chep.json").is_file()
+
+    # FOCUSDESK_DATA bypasses chep_mot_lan
+    order.clear()
+    monkeypatch.setenv("FOCUSDESK_DATA", str(tmp_path / "override"))
+    assert khoi_dong.main() == 1
+    assert order == [("nap", None)]
+
+    # nap_app sets FOCUSDESK_STORE=1 in a package and pops it outside
+    out_in = _run("""
+        import goi_store
+        goi_store.ten_goi = lambda: "FocusDesk.Store_abc"
+        khoi_dong.nap_app(d)
+        print(os.environ.get("FOCUSDESK_STORE", ""))
+    """, tmp_path / "pkg")
+    assert out_in.returncode == 0 and out_in.stdout.strip() == "1", out_in.stderr
+
+    out_out = _run("""
+        import goi_store
+        goi_store.ten_goi = lambda: None
+        khoi_dong.nap_app(d)
+        print(os.environ.get("FOCUSDESK_STORE", "NONE"))
+    """, tmp_path / "exe", FOCUSDESK_STORE="1")
+    assert out_out.returncode == 0 and out_out.stdout.strip() == "NONE", out_out.stderr
 
 
 def test_one_version_in_the_app_and_in_the_installer():

@@ -271,6 +271,7 @@ const ERROR_CODE_MAP = {
   FILE_TOO_LARGE: "File vượt quá giới hạn dung lượng tối đa 20MB.",
   UNSUPPORTED_TYPE: "Định dạng file không được hỗ trợ. Chỉ chấp nhận .pdf, .docx, .pptx, .md, .txt.",
   EMPTY_CONTENT: "File không có nội dung chữ để tạo câu hỏi.",
+  PDF_PASSWORD: "PDF này cần mật khẩu để mở. Hãy mở bằng mật khẩu, lưu hoặc in ra một bản PDF không có mật khẩu rồi nạp lại.",
   PARSE_FAILED: "Không thể trích xuất nội dung từ file (file hỏng hoặc có mật khẩu bảo vệ).",
   QUOTA_EXCEEDED: "Đã vượt quá hạn mức sử dụng (tối đa 50 file/môn học hoặc 500MB).",
   TOO_MANY_FILES: "Mỗi môn học chỉ chứa tối đa 50 tài liệu.",
@@ -402,7 +403,7 @@ async function api(url, options = {}, snap = FocusDeskSession.snapshot()) {
       const err = await res.json();
       if (err.code) code = err.code;
       if (err.detail) detail = err.detail;
-      if (code === "SCANNED_PDF" && typeof detail === "string" && detail) {
+      if ((code === "SCANNED_PDF" || code === "PDF_PASSWORD") && typeof detail === "string" && detail) {
         msg = detail;
       } else if (code && ERROR_CODE_MAP[code]) {
         msg = ERROR_CODE_MAP[code];

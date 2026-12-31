@@ -76,6 +76,8 @@ def _shown(user: dict[str, Any] | None) -> dict[str, Any]:
 
 def reset_command() -> str:
     """For whoever forgot PIN and code: this program is on no PATH, so the line has its real place."""
+    if os.getenv("FOCUSDESK_STORE", "").strip() == "1":
+        return "focusdesk.exe --dat-lai-pin"
     start = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, str(config.BASE_DIR / "packaging/app/khoi_dong.py")]
     return (subprocess.list2cmdline if os.name == "nt" else shlex.join)([*start, "--dat-lai-pin"])
 
@@ -88,7 +90,7 @@ def get_desktop() -> dict[str, Any]:
 @router.get("/about")
 def get_about() -> dict[str, Any]:
     """Where the word lists come from, first in plain words, then the full licences. The licence of the app itself stands before them."""
-    files = [config.BASE_DIR / "LICENSE", *sorted(LICENCES.glob("*.txt"), key=lambda path: (path.name != "NGUON.txt", path.name))]
+    files = [config.BASE_DIR / "LICENSE", config.BASE_DIR / "NOTICE", *sorted(LICENCES.glob("*.txt"), key=lambda path: (path.name != "NGUON.txt", path.name))]
     return {"name": "FocusDesk", "version": VERSION, "version_name": VERSION_NAME, "data_dir": str(config.DESKTOP_ROOT),
             "source_url": SOURCE_URL, "privacy": (config.BASE_DIR / "PRIVACY.md").read_text(encoding="utf-8"),
             "licences": [{"name": path.stem, "text": path.read_text(encoding="utf-8")} for path in files]}

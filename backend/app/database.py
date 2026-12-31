@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Callable
 from .config import DB_PATH, DEFAULT_USER_ID, DAILY_GEN_LIMIT, BACKUP_DIR
+from .desktop_home import check_not_newer
 from .logic.backfill import (
     backfill_review_log_rows,
     backfill_rows,
@@ -1011,6 +1012,8 @@ MIGRATIONS: list[tuple[int, str, Callable[[sqlite3.Connection], None]]] = [
 
 def init_db(path: Path | None = None) -> None:
     """Brings the database of the app up to date, or the one at `path`: a copy, for which no backup is made."""
+    target = Path(path) if path is not None else Path(DB_PATH)
+    check_not_newer(target, max(ver for ver, _, _ in MIGRATIONS))
     conn = get_connection(path)
     try:
         conn.execute(

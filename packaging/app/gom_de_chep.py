@@ -11,7 +11,7 @@ def gom(dich: Path) -> Path:
     dich.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(dich, "w", zipfile.ZIP_DEFLATED) as z:
         # Chỉ tệp có trong git: .env, database hay tài liệu nằm lạc trong thư mục không bao giờ lọt vào.
-        ds = subprocess.run(["git", "-C", str(GOC), "ls-files", "-z", "LICENSE", "PRIVACY.md", "packaging/app", "backend", "frontend"], capture_output=True, check=True).stdout
+        ds = subprocess.run(["git", "-C", str(GOC), "ls-files", "-z", "LICENSE", "NOTICE", "PRIVACY.md", "packaging/app", "backend", "frontend"], capture_output=True, check=True).stdout
         for ten in sorted(filter(None, ds.decode().split("\0"))):
             f = GOC / ten
             if f.is_file() and not f.is_symlink():
