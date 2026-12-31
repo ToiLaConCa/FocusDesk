@@ -79,6 +79,15 @@ Cửa sổ dùng pywebview: Qt WebEngine trên Linux, WebView2 trên Windows. AP
 
 FocusDesk không gửi tài liệu, câu trả lời hay thống kê ra khỏi máy. Xem [PRIVACY.md](PRIVACY.md).
 
+## Góp ý và báo lỗi
+
+FocusDesk chạy offline và không tự gửi báo cáo lỗi hay phản hồi nào. Muốn góp ý, bạn chủ động gửi qua:
+
+- [GitHub Issues](https://github.com/ToiLaConCa/FocusDesk/issues): báo lỗi hoặc đề xuất tính năng. Nội dung ở đây ai cũng xem được.
+- Email catran2007se@gmail.com: khi bạn không muốn trao đổi công khai.
+
+Khi báo lỗi, hãy ghi phiên bản app, hệ điều hành và các bước gây ra lỗi. Đừng gửi mã PIN, mã khôi phục hay tài liệu riêng tư.
+
 ## Giấy phép
 
 [GNU General Public License v3.0](LICENSE), thông tin bản quyền ở [NOTICE](NOTICE). Dữ liệu từ, phông chữ và thư viện đi kèm giữ giấy phép riêng, xem [backend/qgen/GIAY_PHEP](backend/qgen/GIAY_PHEP) và [packaging/app/giay_phep](packaging/app/giay_phep).
